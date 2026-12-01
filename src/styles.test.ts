@@ -34,6 +34,10 @@ describe("Stylesheet der USP-Box", () => {
     for (const size of USP_ICON_SIZES) expect(scales).toMatch(new RegExp(`"${size}":`));
   });
 
+  it("setzt Aufzählungen der Erläuterung als rote Quadrate", () => {
+    expect(css).toMatch(/--usp-bullet-color:\s*#\{man\("red"\)\}/);
+  });
+
   it("setzt Texte und Liste gegen die Wirtsseite durch", () => {
     for (const name of ["heading", "eyebrow", "title", "text", "list", "item", "icon"]) {
       expect(css).toMatch(new RegExp(`\\.man-usp__${name}\\s*\\{\\s*@include man-outshine-host`));
