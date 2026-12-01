@@ -1,6 +1,16 @@
 {
   "versions": [
     {
+      "version": "0.1.0-rc.14",
+      "date": "2026-12-01",
+      "entries": [
+        {
+          "type": "fix",
+          "text": "Icon mittig zur ersten Zeile, auch ohne Stichwort; Klein = 0.6"
+        }
+      ]
+    },
+    {
       "version": "0.1.0-rc.13",
       "date": "2026-12-01",
       "entries": [
