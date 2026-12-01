@@ -57,6 +57,16 @@ describe("Builder-Modus", () => {
     expect(screen.getByTestId("usp-builder-summary")).toHaveTextContent("Farbspalte · Blau · Symbole aus");
   });
 
+  it("bietet eine eigene Akzentfarbe als vierte Wahl und zeigt sie", () => {
+    renderWidget(config({ accent: "#2d6300" }));
+
+    expect(screen.getByTestId("usp-builder-accent-custom")).toHaveAttribute("aria-pressed", "true");
+    fireEvent.click(screen.getByTestId("usp-builder-accent-blue"));
+    expect(screen.getByTestId("usp-box")).toHaveAttribute("data-accent", "blue");
+    fireEvent.click(screen.getByTestId("usp-builder-accent-custom"));
+    expect(screen.getByTestId("usp-box").style.getPropertyValue("--usp-accent")).toBe("#2d6300");
+  });
+
   it("setzt auf die gespeicherte Wahl zurück", () => {
     renderWidget(config());
     fireEvent.click(screen.getByTestId("usp-builder-layout-tiles"));
