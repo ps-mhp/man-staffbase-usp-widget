@@ -1,6 +1,20 @@
 {
   "versions": [
     {
+      "version": "0.1.0-rc.16",
+      "date": "2026-12-01",
+      "entries": [
+        {
+          "type": "feat",
+          "text": "eigene Akzentfarbe über --usp-Variablen im Stylesheet"
+        },
+        {
+          "type": "feat",
+          "text": "Akzentfarbe als Hex mit Farbauswähler im Editor"
+        }
+      ]
+    },
+    {
       "version": "0.1.0-rc.15",
       "date": "2026-12-01",
       "entries": [
@@ -99,16 +113,6 @@
         {
           "type": "fix",
           "text": "eigenes Attribut usp-config statt config"
-        }
-      ]
-    },
-    {
-      "version": "0.1.0-rc.1",
-      "date": "2026-11-11",
-      "entries": [
-        {
-          "type": "feat",
-          "text": "USP-Box mit sieben Gestaltungen"
         }
       ]
     }
