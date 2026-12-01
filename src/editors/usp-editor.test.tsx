@@ -94,11 +94,36 @@ describe("UspEditor", () => {
     expect(screen.getByTestId("usp-layout-split")).toHaveAttribute("aria-pressed", "false");
   });
 
-  it("wechselt den Akzent über die Pills", async () => {
+  it("wählt die Akzentfarbe über den Farbauswähler", async () => {
     const h = setup(withItems());
     await openTab("Gestaltung");
-    await userEvent.click(screen.getByRole("radio", { name: "Blau" }));
+    expect(screen.getByTestId("usp-accent-name")).toHaveTextContent("Rot");
+
+    await userEvent.click(screen.getByTestId("usp-accent-options"));
+    await userEvent.click(screen.getByTestId("usp-accent-swatch-2d6300"));
+
+    expect(h.latest().accent).toBe("#2d6300");
+    expect(screen.getByTestId("usp-accent-name")).toHaveTextContent("Erfolg");
+  });
+
+  it("legt die Markenfarben auf ihren alten Namen, damit das Attribut gleich bleibt", async () => {
+    const h = setup(withItems());
+    await openTab("Gestaltung");
+    await userEvent.click(screen.getByTestId("usp-accent-options"));
+    await userEvent.click(screen.getByTestId("usp-accent-swatch-3875b2"));
     expect(h.latest().accent).toBe("blue");
+  });
+
+  it("nimmt eine eigene Farbe aus dem Farbwähler und setzt mit „Standard“ auf MAN Rot zurück", async () => {
+    const h = setup({ ...withItems(), accent: "blue" });
+    await openTab("Gestaltung");
+
+    fireEvent.change(screen.getByTestId("usp-accent"), { target: { value: "#123456" } });
+    expect(h.latest().accent).toBe("#123456");
+
+    await userEvent.click(screen.getByTestId("usp-accent-options"));
+    await userEvent.click(screen.getByTestId("usp-accent-reset"));
+    expect(h.latest().accent).toBe("red");
   });
 
   it("wählt die Icon-Größe über die Pills", async () => {

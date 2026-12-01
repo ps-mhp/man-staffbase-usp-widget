@@ -27,6 +27,8 @@ import { decodePayload, encodePayload, isPayload } from "@shared/payload";
 
 import { normalizeIconId } from "@shared/icons/icon-id";
 
+import { DEFAULT_ACCENT, UspAccent, normalizeAccent } from "./usp-accent";
+
 /**
  * Die Gestaltungen. Die Namen beschreiben die Form, nicht den Buchstaben aus
  * dem Entwurf — der Entwurf ist vergänglich, das Attribut nicht.
@@ -54,12 +56,7 @@ export const USP_LAYOUTS: readonly UspLayout[] = [
 
 export const DEFAULT_LAYOUT: UspLayout = "split";
 
-/** Die Akzentfarbe im Rahmen der MAN-CI. */
-export type UspAccent = "red" | "grey" | "blue";
-
-export const USP_ACCENTS: readonly UspAccent[] = ["red", "grey", "blue"];
-
-export const DEFAULT_ACCENT: UspAccent = "red";
+export { DEFAULT_ACCENT, LEGACY_ACCENTS as USP_ACCENTS, type UspAccent } from "./usp-accent";
 
 /**
  * Wie groß die Zeichen stehen: Kasten und Zeichen wachsen gemeinsam, je
@@ -165,7 +162,7 @@ export function parseConfigJson(json: string, options: ParseOptions = {}): UspCo
 
   const config = emptyConfig();
   if (USP_LAYOUTS.includes(parsed.layout as UspLayout)) config.layout = parsed.layout as UspLayout;
-  if (USP_ACCENTS.includes(parsed.accent as UspAccent)) config.accent = parsed.accent as UspAccent;
+  config.accent = normalizeAccent(parsed.accent) ?? DEFAULT_ACCENT;
   if (parsed.showIcons === false) config.showIcons = false;
   if (USP_ICON_SIZES.includes(parsed.iconSize as UspIconSize)) config.iconSize = parsed.iconSize as UspIconSize;
   if (parsed.builder === true) config.builder = true;

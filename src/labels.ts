@@ -13,7 +13,10 @@
 
 /** Die Namen der Gestaltungen und Farben — für den Editor und die Builder-Leiste. */
 
-import { UspAccent, UspIconSize, UspLayout } from "./usp-model";
+import { colorName } from "@man/config-ui/toolbar/colors";
+
+import { LegacyAccent, UspAccent, accentHex } from "./usp-accent";
+import { UspIconSize, UspLayout } from "./usp-model";
 
 export const LAYOUT_LABELS: Record<UspLayout, { title: string; hint: string }> = {
   split: { title: "Zweispaltig", hint: "Frage links, Antworten rechts untereinander" },
@@ -26,11 +29,15 @@ export const LAYOUT_LABELS: Record<UspLayout, { title: string; hint: string }> =
   headbar: { title: "Fragekopf mit Leiste", hint: "Frage links, Punkte als Leiste daneben" },
 };
 
-export const ACCENT_LABELS: Record<UspAccent, { title: string; swatch: string }> = {
+export const ACCENT_LABELS: Record<LegacyAccent, { title: string; swatch: string }> = {
   red: { title: "Rot", swatch: "#e40045" },
   grey: { title: "Grau", swatch: "#303c49" },
   blue: { title: "Blau", swatch: "#3875b2" },
 };
+
+/** Name der Farbe: „Blau“ für die alten Namen, der CI-Name oder der Hex-Wert für die übrigen. */
+export const accentTitle = (accent: UspAccent): string =>
+  accent in ACCENT_LABELS ? ACCENT_LABELS[accent as LegacyAccent].title : colorName(accentHex(accent));
 
 export const ICON_SIZE_LABELS: Record<UspIconSize, string> = {
   large: "Groß",

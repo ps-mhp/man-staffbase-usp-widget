@@ -21,40 +21,23 @@ import * as React from "react";
 import { ReactElement, useId } from "react";
 import { Field } from "@man/config-ui/form/field";
 import { SegmentedField } from "@man/config-ui/form/segmented-field";
-import type { IconComponent, SegmentedOption } from "@man/config-ui/form/segmented";
+import type { SegmentedOption } from "@man/config-ui/form/segmented";
 import { SwitchRow } from "@man/config-ui/form/switch-row";
 import { InspectorPanel } from "@man/config-ui/inspector/inspector-panel";
 import { Input } from "@man/config-ui/primitives/input";
 import { cn } from "@man/config-ui/primitives/utils";
+import { ColorTool } from "@man/config-ui/toolbar/color-tool";
+import { Palette } from "lucide-react";
 
-import { ACCENT_LABELS, ICON_SIZE_LABELS, LAYOUT_LABELS } from "../labels";
+import { ICON_SIZE_LABELS, LAYOUT_LABELS, accentTitle } from "../labels";
 import { IconField } from "@shared/icons/icon-field";
-import { USP_ACCENTS, USP_ICON_SIZES, USP_LAYOUTS, UspAccent, UspConfig, UspIconSize, UspLayout } from "../usp-model";
+import { DEFAULT_ACCENT, UspAccent, accentFromHex, accentHex, isLegacyAccent } from "../usp-accent";
+import { USP_ICON_SIZES, USP_LAYOUTS, UspConfig, UspIconSize, UspLayout } from "../usp-model";
 
 export interface UspInspectorProps {
   value: UspConfig;
   onChange: (config: UspConfig) => void;
 }
-
-/** Ein Farbpunkt als „Icon“ der Pill; die Farbe ist ein Datum der Marke, kein Theme-Token. */
-function swatch(accent: UspAccent): IconComponent {
-  function Swatch(): ReactElement {
-    return (
-      <span
-        aria-hidden="true"
-        className="size-3 shrink-0 rounded-full"
-        style={{ background: ACCENT_LABELS[accent].swatch }}
-      />
-    );
-  }
-  return Swatch;
-}
-
-const ACCENT_OPTIONS: readonly SegmentedOption<UspAccent>[] = USP_ACCENTS.map((accent) => ({
-  id: accent,
-  label: ACCENT_LABELS[accent].title,
-  icon: swatch(accent),
-}));
 
 const ICON_SIZE_OPTIONS: readonly SegmentedOption<UspIconSize>[] = USP_ICON_SIZES.map((size) => ({
   id: size,
@@ -175,16 +158,43 @@ function ContentTab({ value, onChange }: UspInspectorProps): ReactElement {
   );
 }
 
+/** Akzentfarbe: die Farbwahl der Werkzeugleisten (MAN CI, Status, eigene Farbe); „Standard“ ist MAN Rot. */
+function AccentField({ value, onChange }: { value: UspAccent; onChange: (accent: UspAccent) => void }): ReactElement {
+  const labelId = useId();
+  return (
+    <div className="flex flex-col gap-1.5">
+      <span id={labelId} className="text-[13px] font-semibold text-foreground">
+        Akzentfarbe
+      </span>
+      <div role="group" aria-labelledby={labelId} className="flex items-center gap-2">
+        <span className="inline-flex rounded-md border bg-background px-1 py-0.5">
+          <ColorTool
+            testId="usp-accent"
+            label="Akzentfarbe"
+            value={accentHex(value)}
+            onChange={(hex) => onChange(accentFromHex(hex))}
+            onClear={value === DEFAULT_ACCENT ? undefined : () => onChange(DEFAULT_ACCENT)}
+            glyph={<Palette className="size-4" aria-hidden />}
+            standardBar={accentHex(DEFAULT_ACCENT)}
+            recent={isLegacyAccent(value) ? [] : [value]}
+          />
+        </span>
+        <span className="text-[13px] text-foreground" data-testid="usp-accent-name">
+          {accentTitle(value)}
+        </span>
+      </div>
+      <p className="text-[13px] text-muted-foreground">
+        Linien, Flächen und Zeichen der Box. Schrift auf der Farbfläche wird automatisch hell oder dunkel.
+      </p>
+    </div>
+  );
+}
+
 function DesignTab({ value, onChange }: UspInspectorProps): ReactElement {
   return (
     <div className="flex flex-col gap-5">
       <LayoutField value={value.layout} onChange={(layout) => onChange({ ...value, layout })} />
-      <SegmentedField
-        label="Akzent"
-        options={ACCENT_OPTIONS}
-        value={value.accent}
-        onChange={(accent) => onChange({ ...value, accent })}
-      />
+      <AccentField value={value.accent} onChange={(accent) => onChange({ ...value, accent })} />
       <SwitchRow
         label="Icons zeigen"
         hint="Aus blendet alle Icons aus; die Häkchenlisten zeigen dann überall das Häkchen."

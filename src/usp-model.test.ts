@@ -19,6 +19,7 @@ import {
   encodeConfigAttribute,
   parseConfig,
   serializeConfigJson,
+  type UspAccent,
 } from "./usp-model";
 
 const json = (value: unknown): string => JSON.stringify(value);
@@ -44,6 +45,14 @@ describe("parseConfig", () => {
       layout: "split",
       accent: "red",
     });
+  });
+
+  it("liest eigene Farben als Hex und verwirft ungültige Werte", () => {
+    expect(parseConfig(json({ accent: "#2D6300", items: [] })).accent).toBe("#2d6300");
+    expect(parseConfig(json({ accent: "#fa0", items: [] })).accent).toBe("#ffaa00");
+    for (const bad of ["bad", "#12345", "#zzzzzz", "red;color:blue", "url(#a)", 5, null]) {
+      expect(parseConfig(json({ accent: bad, items: [] })).accent).toBe("red");
+    }
   });
 
   it("verwirft unbekannte Symbole und leere Punkte", () => {
@@ -98,6 +107,13 @@ describe("Schreiben", () => {
 
     expect(encodeConfigAttribute(config).startsWith("b64:")).toBe(true);
     expect(parseConfig(encodeConfigAttribute(config))).toEqual(config);
+  });
+
+  it("schreibt eigene Farben als Hex und die alten Namen unverändert", () => {
+    const written = (accent: UspAccent): unknown => JSON.parse(serializeConfigJson({ ...emptyConfig(), accent })).accent;
+    expect(written("#2d6300")).toBe("#2d6300");
+    expect(written("blue")).toBe("blue");
+    expect(parseConfig(encodeConfigAttribute({ ...emptyConfig(), accent: "#2d6300" })).accent).toBe("#2d6300");
   });
 
   it("lässt Vorgaben weg", () => {

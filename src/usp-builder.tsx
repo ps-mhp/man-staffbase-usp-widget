@@ -24,9 +24,10 @@
 
 import React, { useState } from "react";
 
-import { ACCENT_LABELS, LAYOUT_LABELS } from "./labels";
+import { LAYOUT_LABELS, accentTitle } from "./labels";
 import { UspBox } from "./usp";
-import { USP_ACCENTS, USP_LAYOUTS, UspAccent, UspConfig, UspLayout, hasContent } from "./usp-model";
+import { UspAccent, accentHex, isLegacyAccent } from "./usp-accent";
+import { USP_ACCENTS, USP_LAYOUTS, UspConfig, UspLayout, hasContent } from "./usp-model";
 
 interface OptionProps {
   pressed: boolean;
@@ -62,6 +63,9 @@ export function UspBuilder({ config }: UspBuilderProps): React.ReactElement | nu
 
   if (!hasContent(config)) return null;
 
+  // Eine eigene Farbe der Redaktion steht als vierte Wahl neben den Markenfarben.
+  const accents: readonly UspAccent[] = isLegacyAccent(config.accent) ? USP_ACCENTS : [...USP_ACCENTS, config.accent];
+
   const changed = layout !== config.layout || accent !== config.accent || showIcons !== config.showIcons;
   const reset = (): void => {
     setLayout(config.layout);
@@ -96,19 +100,19 @@ export function UspBuilder({ config }: UspBuilderProps): React.ReactElement | nu
             Farbe
           </span>
           <div className="man-usp-builder__options">
-            {USP_ACCENTS.map((option) => (
+            {accents.map((option) => (
               <Option
                 key={option}
                 pressed={accent === option}
                 onPress={() => setAccent(option)}
-                testId={`usp-builder-accent-${option}`}
+                testId={`usp-builder-accent-${isLegacyAccent(option) ? option : "custom"}`}
               >
                 <span
                   className="man-usp-builder__swatch"
-                  style={{ background: ACCENT_LABELS[option].swatch }}
+                  style={{ background: accentHex(option) }}
                   aria-hidden="true"
                 />
-                {ACCENT_LABELS[option].title}
+                {accentTitle(option)}
               </Option>
             ))}
           </div>
@@ -131,7 +135,7 @@ export function UspBuilder({ config }: UspBuilderProps): React.ReactElement | nu
         <div className="man-usp-builder__footer">
           {/* Live-Region: wer per Tastatur umschaltet, hört, was jetzt gilt. */}
           <p className="man-usp-builder__note" aria-live="polite" data-testid="usp-builder-summary">
-            Vorschau: {LAYOUT_LABELS[layout].title} · {ACCENT_LABELS[accent].title} · Symbole{" "}
+            Vorschau: {LAYOUT_LABELS[layout].title} · {accentTitle(accent)} · Symbole{" "}
             {showIcons ? "an" : "aus"}. Wird nicht gespeichert.
           </p>
           {changed && (
