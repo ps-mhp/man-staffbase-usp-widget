@@ -187,6 +187,18 @@ $icon-scales: (
   min-width: 0;
 }
 
+// Schrift der Erläuterung, damit die Zeile des Punkts selbst (Strut) nicht
+// höher ist als die erste Textzeile: in den Häkchenlisten läuft der Text
+// inline, und die Wirtsseite vererbt dem `li` 24px Zeilenhöhe — der Text
+// sank dadurch 1,5px unter den Kasten (live auf truck gemessen, 01.12.2026).
+// Eigene Regel: `display` setzen die Gestaltungen und müssen gewinnen.
+.man-usp__point {
+  @include man-outshine-host {
+    font-size: var(--usp-text-size) !important;
+    line-height: 1.4 !important;
+  }
+}
+
 .man-usp__title {
   @include man-outshine-host {
     font-family: man("font-head") !important;

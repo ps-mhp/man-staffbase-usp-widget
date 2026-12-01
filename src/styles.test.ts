@@ -39,7 +39,7 @@ describe("Stylesheet der USP-Box", () => {
   });
 
   it("setzt Texte und Liste gegen die Wirtsseite durch", () => {
-    for (const name of ["heading", "eyebrow", "title", "text", "list", "item", "icon"]) {
+    for (const name of ["heading", "eyebrow", "title", "text", "list", "item", "point", "icon"]) {
       expect(css).toMatch(new RegExp(`\\.man-usp__${name}\\s*\\{\\s*@include man-outshine-host`));
     }
   });
