@@ -52,6 +52,11 @@ describe("UspBox", () => {
     expect(box).toHaveAttribute("data-accent", "blue");
   });
 
+  it("trägt die Icon-Größe am Element", () => {
+    render(<UspBox config={config({ iconSize: "small" })} />);
+    expect(screen.getByTestId("usp-box")).toHaveAttribute("data-icon-size", "small");
+  });
+
   it("zeigt Symbole schmückend und nur, wo eines gewählt ist", () => {
     const { container } = render(<UspBox config={config()} />);
     const marks = container.querySelectorAll(".man-usp__mark");

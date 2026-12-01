@@ -13,7 +13,7 @@
 
 /** Die Namen der Gestaltungen und Farben — für den Editor und die Builder-Leiste. */
 
-import { UspAccent, UspLayout } from "./usp-model";
+import { UspAccent, UspIconSize, UspLayout } from "./usp-model";
 
 export const LAYOUT_LABELS: Record<UspLayout, { title: string; hint: string }> = {
   split: { title: "Zweispaltig", hint: "Frage links, Antworten rechts untereinander" },
@@ -30,4 +30,10 @@ export const ACCENT_LABELS: Record<UspAccent, { title: string; swatch: string }>
   red: { title: "Rot", swatch: "#e40045" },
   grey: { title: "Grau", swatch: "#303c49" },
   blue: { title: "Blau", swatch: "#3875b2" },
+};
+
+export const ICON_SIZE_LABELS: Record<UspIconSize, string> = {
+  large: "Groß",
+  normal: "Normal",
+  small: "Klein",
 };

@@ -69,6 +69,8 @@ describe("uspChangesStatus", () => {
     const saved = base();
     expect(uspChangesStatus({ ...saved, accent: "blue" }, saved)).toBe("Einstellungen geändert");
     expect(uspChangesStatus({ ...saved, eyebrow: "Zeile" }, saved)).toBe("Einstellungen geändert");
+    expect(uspChangesStatus({ ...saved, iconSize: "small" }, saved)).toBe("Einstellungen geändert");
+    expect(uspChangesStatus({ ...saved, headIcon: "man/truck" }, saved)).toBe("Einstellungen geändert");
     const edited = { ...saved, builder: true, items: [saved.items[0]!, { ...saved.items[1]!, title: "E" }] };
     expect(uspChangesStatus(edited, saved)).toBe("1 Punkt geändert · Einstellungen geändert");
   });

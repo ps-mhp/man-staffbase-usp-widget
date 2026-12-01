@@ -61,6 +61,16 @@ export const USP_ACCENTS: readonly UspAccent[] = ["red", "grey", "blue"];
 
 export const DEFAULT_ACCENT: UspAccent = "red";
 
+/**
+ * Wie groß die Zeichen stehen: Kasten und Zeichen wachsen gemeinsam, je
+ * Gestaltung ausgehend von deren eigener Größe.
+ */
+export type UspIconSize = "small" | "normal" | "large";
+
+export const USP_ICON_SIZES: readonly UspIconSize[] = ["large", "normal", "small"];
+
+export const DEFAULT_ICON_SIZE: UspIconSize = "normal";
+
 /** Mehr Punkte trägt keine der Gestaltungen; die Leisten brechen schon ab vier um. */
 export const MAX_USP_ITEMS = 8;
 
@@ -80,6 +90,8 @@ export interface UspConfig {
   accent: UspAccent;
   /** Vorgabe `true`. */
   showIcons: boolean;
+  /** Vorgabe `normal`. */
+  iconSize: UspIconSize;
   /**
    * Builder-Modus: Leser:innen bekommen über der Box eine Leiste, mit der sie
    * Gestaltung, Farbe und Symbole selbst umschalten. Die Wahl gilt nur für
@@ -98,6 +110,7 @@ export const emptyConfig = (): UspConfig => ({
   layout: DEFAULT_LAYOUT,
   accent: DEFAULT_ACCENT,
   showIcons: true,
+  iconSize: DEFAULT_ICON_SIZE,
   builder: false,
   heading: "",
   items: [],
@@ -154,6 +167,7 @@ export function parseConfigJson(json: string, options: ParseOptions = {}): UspCo
   if (USP_LAYOUTS.includes(parsed.layout as UspLayout)) config.layout = parsed.layout as UspLayout;
   if (USP_ACCENTS.includes(parsed.accent as UspAccent)) config.accent = parsed.accent as UspAccent;
   if (parsed.showIcons === false) config.showIcons = false;
+  if (USP_ICON_SIZES.includes(parsed.iconSize as UspIconSize)) config.iconSize = parsed.iconSize as UspIconSize;
   if (parsed.builder === true) config.builder = true;
 
   const eyebrow = asText(parsed.eyebrow);
@@ -194,6 +208,7 @@ export function parseConfig(raw: unknown, options: ParseOptions = {}): UspConfig
 export function serializeConfigJson(config: UspConfig): string {
   const out: Record<string, unknown> = { layout: config.layout, accent: config.accent };
   if (!config.showIcons) out.showIcons = false;
+  if (config.iconSize !== DEFAULT_ICON_SIZE) out.iconSize = config.iconSize;
   if (config.builder) out.builder = true;
   if (config.eyebrow !== undefined && config.eyebrow.trim() !== "") out.eyebrow = config.eyebrow;
   if (config.headIcon !== undefined) out.headIcon = config.headIcon;

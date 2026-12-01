@@ -50,6 +50,10 @@ $accents: (
   --usp-item-align: flex-start;
   --usp-title-size: 18px;
   --usp-icon-size: 24px;
+  // Der Kasten vor dem Punkt; die Gestaltungen setzen ihn mit dem Icon.
+  --usp-mark-size: 24px;
+  // Die Icon-Größe der Redaktion (`data-icon-size`) skaliert Kasten und Icon.
+  --usp-icon-scale: 1;
 
   box-sizing: border-box;
   width: 100%;
@@ -70,6 +74,21 @@ $accents: (
     --usp-accent: #{list.nth($colors, 1)};
     --usp-accent-strong: #{list.nth($colors, 2)};
     --usp-accent-soft: #{list.nth($colors, 3)};
+  }
+}
+
+// --- Icon-Größe ----------------------------------------------------------------
+// Ein Faktor auf die Größen der Gestaltung: Kacheln bleiben größer als die
+// Häkchen, auch wenn beide „Klein“ stehen.
+$icon-scales: (
+  "large": 1.5,
+  "normal": 1,
+  "small": 0.75,
+);
+
+@each $name, $scale in $icon-scales {
+  .man-usp[data-icon-size="#{$name}"] {
+    --usp-icon-scale: #{$scale};
   }
 }
 
@@ -200,15 +219,15 @@ $accents: (
   display: inline-grid;
   flex: none;
   place-items: center;
-  width: 24px;
-  height: 24px;
+  width: calc(var(--usp-mark-size) * var(--usp-icon-scale));
+  height: calc(var(--usp-mark-size) * var(--usp-icon-scale));
 }
 
 // Icons der Bibliothek (`@shared/icons`): Maske in Schriftfarbe, 1em groß –
 // Größe und Farbe kommen wie früher bei der Symbolschrift aus font-size und color.
 .man-usp__icon {
   @include man-outshine-host {
-    font-size: var(--usp-icon-size) !important;
+    font-size: calc(var(--usp-icon-size) * var(--usp-icon-scale)) !important;
     line-height: 1 !important;
     color: var(--usp-icon-color) !important;
   }
@@ -261,6 +280,7 @@ $accents: (
   --usp-item-direction: column;
   --usp-title-size: 20px;
   --usp-icon-size: 32px;
+  --usp-mark-size: 32px;
 
   display: grid;
   gap: man("space-5");
@@ -275,17 +295,13 @@ $accents: (
     border: 1px solid man("border");
     border-top: 4px solid var(--usp-accent);
   }
-
-  .man-usp__mark {
-    width: 32px;
-    height: 32px;
-  }
 }
 
 // Getönte Fläche mit Häkchen in Akzentquadraten.
 .man-usp--checklist {
   --usp-icon-color: #{man("white")};
   --usp-icon-size: 18px;
+  --usp-mark-size: 28px;
   --usp-eyebrow-color: #{man("text")};
 
   display: grid;
@@ -299,8 +315,6 @@ $accents: (
   }
 
   .man-usp__mark {
-    width: 28px;
-    height: 28px;
     background: var(--usp-accent);
   }
 
@@ -326,6 +340,7 @@ $accents: (
 .man-usp--checkline {
   --usp-icon-color: #{man("white")};
   --usp-icon-size: 18px;
+  --usp-mark-size: 28px;
   --usp-heading-size: 24px;
   --usp-eyebrow-color: #{man("text")};
 
@@ -344,8 +359,6 @@ $accents: (
   }
 
   .man-usp__mark {
-    width: 28px;
-    height: 28px;
     background: var(--usp-accent);
   }
 

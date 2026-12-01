@@ -88,6 +88,7 @@ describe("Schreiben", () => {
       layout: "sidepanel" as const,
       accent: "grey" as const,
       showIcons: false,
+      iconSize: "large" as const,
       builder: true,
       eyebrow: "Kundennutzen",
       headIcon: "man/usermanagement",
@@ -103,8 +104,17 @@ describe("Schreiben", () => {
     const written = serializeConfigJson({ ...emptyConfig(), items: [{ id: "a", title: "X" }] });
 
     expect(written).not.toContain("showIcons");
+    expect(written).not.toContain("iconSize");
     expect(written).not.toContain("builder");
     expect(written).not.toContain("eyebrow");
     expect(written).not.toContain('"text"');
+  });
+});
+
+describe("Icon-Größe", () => {
+  it("liest bekannte Größen und fällt sonst auf normal zurück", () => {
+    expect(parseConfig(JSON.stringify({ iconSize: "small", items: [] })).iconSize).toBe("small");
+    expect(parseConfig(JSON.stringify({ iconSize: "riesig", items: [] })).iconSize).toBe("normal");
+    expect(parseConfig(JSON.stringify({ items: [] })).iconSize).toBe("normal");
   });
 });

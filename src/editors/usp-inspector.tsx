@@ -27,9 +27,9 @@ import { InspectorPanel } from "@man/config-ui/inspector/inspector-panel";
 import { Input } from "@man/config-ui/primitives/input";
 import { cn } from "@man/config-ui/primitives/utils";
 
-import { ACCENT_LABELS, LAYOUT_LABELS } from "../labels";
+import { ACCENT_LABELS, ICON_SIZE_LABELS, LAYOUT_LABELS } from "../labels";
 import { IconField } from "@shared/icons/icon-field";
-import { USP_ACCENTS, USP_LAYOUTS, UspAccent, UspConfig, UspLayout } from "../usp-model";
+import { USP_ACCENTS, USP_ICON_SIZES, USP_LAYOUTS, UspAccent, UspConfig, UspIconSize, UspLayout } from "../usp-model";
 
 export interface UspInspectorProps {
   value: UspConfig;
@@ -54,6 +54,11 @@ const ACCENT_OPTIONS: readonly SegmentedOption<UspAccent>[] = USP_ACCENTS.map((a
   id: accent,
   label: ACCENT_LABELS[accent].title,
   icon: swatch(accent),
+}));
+
+const ICON_SIZE_OPTIONS: readonly SegmentedOption<UspIconSize>[] = USP_ICON_SIZES.map((size) => ({
+  id: size,
+  label: ICON_SIZE_LABELS[size],
 }));
 
 /**
@@ -186,6 +191,12 @@ function DesignTab({ value, onChange }: UspInspectorProps): ReactElement {
         checked={value.showIcons}
         onCheckedChange={(showIcons) => onChange({ ...value, showIcons })}
         data-testid="usp-show-icons"
+      />
+      <SegmentedField
+        label="Icon-Größe"
+        options={ICON_SIZE_OPTIONS}
+        value={value.iconSize}
+        onChange={(iconSize) => onChange({ ...value, iconSize })}
       />
     </div>
   );

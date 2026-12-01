@@ -101,6 +101,16 @@ describe("UspEditor", () => {
     expect(h.latest().accent).toBe("blue");
   });
 
+  it("wählt die Icon-Größe über die Pills", async () => {
+    const h = setup(withItems());
+    await openTab("Gestaltung");
+    expect(screen.getAllByRole("radio").map((radio) => radio.textContent)).toEqual(
+      expect.arrayContaining(["Groß", "Normal", "Klein"]),
+    );
+    await userEvent.click(screen.getByRole("radio", { name: "Groß" }));
+    expect(h.latest().iconSize).toBe("large");
+  });
+
   it("schaltet Icons ab", async () => {
     const h = setup(withItems());
     await openTab("Gestaltung");

@@ -55,6 +55,8 @@ function settingsChanged(draft: UspConfig, saved: UspConfig): boolean {
     draft.layout !== saved.layout ||
     draft.accent !== saved.accent ||
     draft.showIcons !== saved.showIcons ||
+    draft.iconSize !== saved.iconSize ||
+    draft.headIcon !== saved.headIcon ||
     draft.builder !== saved.builder ||
     (draft.eyebrow ?? "") !== (saved.eyebrow ?? "") ||
     draft.heading !== saved.heading

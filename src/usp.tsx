@@ -104,6 +104,7 @@ export function UspBox({ config }: UspBoxProps): React.ReactElement | null {
     <section
       className={`man-usp ${LAYOUT_CLASS[config.layout]}`}
       data-accent={config.accent}
+      data-icon-size={config.iconSize}
       data-testid="usp-box"
     >
       <style>{`${liveCss}\n${iconCss}`}</style>

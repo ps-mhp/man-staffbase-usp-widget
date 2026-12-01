@@ -14,7 +14,7 @@
 import { readFileSync, readdirSync } from "fs";
 import { join } from "path";
 
-import { USP_ACCENTS, USP_LAYOUTS } from "./usp-model";
+import { USP_ACCENTS, USP_ICON_SIZES, USP_LAYOUTS } from "./usp-model";
 
 const read = (file: string): string => readFileSync(join(__dirname, "styles", file), "utf8");
 
@@ -27,6 +27,11 @@ describe("Stylesheet der USP-Box", () => {
 
   it("führt jede Akzentfarbe des Modells", () => {
     for (const accent of USP_ACCENTS) expect(css).toMatch(new RegExp(`"${accent}":`));
+  });
+
+  it("führt jede Icon-Größe des Modells", () => {
+    const scales = css.slice(css.indexOf("$icon-scales"));
+    for (const size of USP_ICON_SIZES) expect(scales).toMatch(new RegExp(`"${size}":`));
   });
 
   it("setzt Texte und Liste gegen die Wirtsseite durch", () => {
