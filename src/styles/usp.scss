@@ -49,11 +49,20 @@ $accents: (
   --usp-item-direction: row;
   --usp-item-align: flex-start;
   --usp-title-size: 18px;
+  --usp-text-size: 15px;
   --usp-icon-size: 24px;
   // Der Kasten vor dem Punkt; die Gestaltungen setzen ihn mit dem Icon.
   --usp-mark-size: 24px;
   // Die Icon-Größe der Redaktion (`data-icon-size`) skaliert Kasten und Icon.
   --usp-icon-scale: 1;
+  // Kasten und erste Textzeile stehen mittig zueinander: der kleinere von
+  // beiden rückt um die halbe Differenz nach unten. Die erste Zeile stellt
+  // das Stichwort, ohne Stichwort die Erläuterung (`--text-only`). Gestaltungen,
+  // die stapeln oder selbst zentrieren, schalten das mit 0 ab.
+  // Abgeleitet wird erst am Punkt (`.man-usp__item`), damit `--text-only`
+  // und die Gestaltungen die Eingangswerte noch setzen können.
+  --usp-align-first-line: 1;
+
   // CI: Aufzählungen sind rote Quadrate, unabhängig vom Akzent.
   --usp-bullet-color: #{man("red")};
 
@@ -85,7 +94,7 @@ $accents: (
 $icon-scales: (
   "large": 1.5,
   "normal": 1,
-  "small": 0.75,
+  "small": 0.6,
 );
 
 @each $name, $scale in $icon-scales {
@@ -161,7 +170,18 @@ $icon-scales: (
   }
 }
 
+.man-usp__item {
+  --usp-first-line: calc(var(--usp-title-size) * 1.3);
+  --usp-mark-box: calc(var(--usp-mark-size) * var(--usp-icon-scale));
+  --usp-first-line-offset: calc((var(--usp-first-line) - var(--usp-mark-box)) / 2 * var(--usp-align-first-line));
+}
+
+.man-usp__item--text-only {
+  --usp-first-line: calc(var(--usp-text-size) * 1.4);
+}
+
 .man-usp__point {
+  padding-top: max(0px, -1 * var(--usp-first-line-offset));
   display: grid;
   gap: 2px;
   min-width: 0;
@@ -180,7 +200,7 @@ $icon-scales: (
 .man-usp__text {
   @include man-outshine-host {
     font-family: man("font-body") !important;
-    font-size: 15px !important;
+    font-size: var(--usp-text-size) !important;
     font-weight: 400 !important;
     line-height: 1.4 !important;
     color: var(--usp-text-color) !important;
@@ -236,8 +256,9 @@ $icon-scales: (
   display: inline-grid;
   flex: none;
   place-items: center;
-  width: calc(var(--usp-mark-size) * var(--usp-icon-scale));
-  height: calc(var(--usp-mark-size) * var(--usp-icon-scale));
+  width: var(--usp-mark-box);
+  height: var(--usp-mark-box);
+  margin-top: max(0px, var(--usp-first-line-offset));
 }
 
 // Icons der Bibliothek (`@shared/icons`): Maske in Schriftfarbe, 1em groß –
@@ -295,6 +316,7 @@ $icon-scales: (
 .man-usp--tiles {
   --usp-item-padding: #{man("space-5")};
   --usp-item-direction: column;
+  --usp-align-first-line: 0;
   --usp-title-size: 20px;
   --usp-icon-size: 32px;
   --usp-mark-size: 32px;
@@ -337,7 +359,6 @@ $icon-scales: (
 
   .man-usp__point {
     display: block;
-    padding-top: 2px;
   }
 
   // Stichwort und Erläuterung laufen hier als ein Satz.
@@ -381,7 +402,6 @@ $icon-scales: (
 
   .man-usp__point {
     display: block;
-    padding-top: 2px;
   }
 
   .man-usp__title + .man-usp__text::before {
@@ -409,6 +429,7 @@ $icon-scales: (
   --usp-heading-size: 20px;
   --usp-item-padding: #{man("space-1")} #{man("space-5")};
   --usp-item-align: center;
+  --usp-align-first-line: 0;
   --usp-title-size: 16px;
 
   display: grid;

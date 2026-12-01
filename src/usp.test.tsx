@@ -52,6 +52,14 @@ describe("UspBox", () => {
     expect(box).toHaveAttribute("data-accent", "blue");
   });
 
+  it("kennzeichnet Punkte ohne Stichwort, damit das Zeichen zur Erläuterung ausrichtet", () => {
+    render(<UspBox config={config({ items: [{ id: "a", title: "", text: "Nur Erläuterung" }, { id: "b", title: "Titel" }] })} />);
+    const [textOnly, titled] = screen.getAllByRole("listitem");
+
+    expect(textOnly).toHaveClass("man-usp__item--text-only");
+    expect(titled).not.toHaveClass("man-usp__item--text-only");
+  });
+
   it("trägt die Icon-Größe am Element", () => {
     render(<UspBox config={config({ iconSize: "small" })} />);
     expect(screen.getByTestId("usp-box")).toHaveAttribute("data-icon-size", "small");

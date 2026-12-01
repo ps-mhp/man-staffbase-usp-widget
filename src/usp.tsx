@@ -121,7 +121,10 @@ export function UspBox({ config }: UspBoxProps): React.ReactElement | null {
       )}
       <ul className="man-usp__list">
         {config.items.map((item) => (
-          <li className="man-usp__item" key={item.id}>
+          <li
+            className={item.title === "" ? "man-usp__item man-usp__item--text-only" : "man-usp__item"}
+            key={item.id}
+          >
             <ItemMark name={itemIconName(item, config)} />
             <span className="man-usp__point">
               {item.title !== "" && <strong className="man-usp__title">{item.title}</strong>}
