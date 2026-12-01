@@ -29,6 +29,17 @@ describe("Stylesheet der USP-Box", () => {
     for (const accent of USP_ACCENTS) expect(css).toMatch(new RegExp(`"${accent}":`));
   });
 
+  it("setzt Schrift auf der Akzentfläche über --usp-on-accent, nicht fest Weiß", () => {
+    const layouts = css.slice(css.indexOf(".man-usp--checklist"));
+    expect(layouts).toMatch(/--usp-heading-color:\s*var\(--usp-on-accent\)/);
+    expect(layouts).toMatch(/--usp-icon-color:\s*var\(--usp-on-accent\)/);
+    expect(layouts).not.toMatch(/--usp-(heading|icon|eyebrow)-color:\s*#\{man\("white"\)\}/);
+  });
+
+  it("dämpft die Zeile darüber auch bei eigenen, sehr dunklen Akzenten", () => {
+    expect(css).toMatch(/\[data-accent-dark\]/);
+  });
+
   it("führt jede Icon-Größe des Modells", () => {
     const scales = css.slice(css.indexOf("$icon-scales"));
     for (const size of USP_ICON_SIZES) expect(scales).toMatch(new RegExp(`"${size}":`));

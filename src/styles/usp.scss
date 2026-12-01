@@ -22,6 +22,8 @@
 // Inhaltsbereich mit `!important` und hoher Spezifität ein.
 
 // --- Akzentfarben ------------------------------------------------------------
+// Eigene Farben aus der Farbwahl tragen ihre Töne inline (`usp-accent.ts`);
+// hier stehen nur die drei alten Namen.
 // Rot und Anthrazit sind die Craft-Marke. Blau ist das Craft-Fokusblau
 // (#3875B2, 4,7:1 gegen Weiss), dunkel dazu `info-ink`; die helle Fläche
 // #E3EEF8 ist aus beiden abgeleitet — Craft führt kein blasses Blau, und
@@ -36,6 +38,9 @@ $accents: (
   --usp-accent: #{man("red")};
   --usp-accent-strong: #{man("red-hover")};
   --usp-accent-soft: #{man("red-50")};
+  // Schrift und Zeichen auf der Akzentfläche. Eigene Farben setzen sie mit
+  // den übrigen Tönen inline (`usp-accent.ts`: hell oder dunkel nach Kontrast).
+  --usp-on-accent: #{man("white")};
 
   // Was die Elemente lesen; die Gestaltungen setzen davon nur, was abweicht.
   --usp-heading-color: #{man("text")};
@@ -107,7 +112,8 @@ $icon-scales: (
 // unterscheiden; gedämpft liest sie sich als Etikett. Gestaltungen mit
 // farbigem Kopf setzen sie unten wieder auf Weiss — mit `[data-accent]`,
 // damit sie diese Regel an Spezifität einholen und als spätere gewinnen.
-.man-usp[data-accent="grey"] {
+.man-usp[data-accent="grey"],
+.man-usp[data-accent-dark] {
   --usp-eyebrow-color: #{man("text-muted")};
 }
 
@@ -350,7 +356,7 @@ $icon-scales: (
 
 // Getönte Fläche mit Häkchen in Akzentquadraten.
 .man-usp--checklist {
-  --usp-icon-color: #{man("white")};
+  --usp-icon-color: var(--usp-on-accent);
   --usp-icon-size: 18px;
   --usp-mark-size: 28px;
   --usp-eyebrow-color: #{man("text")};
@@ -388,7 +394,7 @@ $icon-scales: (
 // Häkchen mit Kopflinie: wie „Häkchen auf Fläche“, aber ohne Fläche – eine
 // Akzentlinie oben, darunter ein Zeichen in Akzentfarbe über der Frage.
 .man-usp--checkline {
-  --usp-icon-color: #{man("white")};
+  --usp-icon-color: var(--usp-on-accent);
   --usp-icon-size: 18px;
   --usp-mark-size: 28px;
   --usp-heading-size: 24px;
@@ -467,7 +473,7 @@ $icon-scales: (
 // Farbspalte mit Frage, Antworten rechts untereinander.
 .man-usp--sidepanel {
   --usp-heading-size: 30px;
-  --usp-heading-color: #{man("white")};
+  --usp-heading-color: var(--usp-on-accent);
   --usp-item-padding: #{man("space-4")} 0;
   --usp-list-padding: #{man("space-2")} #{man("space-6")};
 
@@ -490,7 +496,7 @@ $icon-scales: (
 // Farbband oben, Punkte darunter nebeneinander.
 .man-usp--band {
   --usp-heading-size: 22px;
-  --usp-heading-color: #{man("white")};
+  --usp-heading-color: var(--usp-on-accent);
   --usp-item-padding: #{man("space-5")};
 
   border: 1px solid man("border");
@@ -537,7 +543,7 @@ $icon-scales: (
 
 .man-usp--sidepanel[data-accent],
 .man-usp--band[data-accent] {
-  --usp-eyebrow-color: #{man("white")};
+  --usp-eyebrow-color: var(--usp-on-accent);
 }
 
 // --- Telefon --------------------------------------------------------------------

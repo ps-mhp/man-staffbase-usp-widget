@@ -27,6 +27,7 @@ import { sanitizeSimpleRichText } from "@man/config-ui/rich-text/simple-rich-tex
 import { useHotStyle } from "@shared/hot-style";
 import { normalizeIconId } from "@shared/icons/icon-id";
 import { useIconMasks } from "@shared/icons/use-icon-stylesheet";
+import { accentStyle, accentTones, isLegacyAccent } from "./usp-accent";
 import { UspConfig, UspItem, UspLayout, hasContent } from "./usp-model";
 import uspCss from "./styles/usp.scss";
 
@@ -103,7 +104,9 @@ export function UspBox({ config }: UspBoxProps): React.ReactElement | null {
   return (
     <section
       className={`man-usp ${LAYOUT_CLASS[config.layout]}`}
-      data-accent={config.accent}
+      data-accent={isLegacyAccent(config.accent) ? config.accent : "custom"}
+      data-accent-dark={!isLegacyAccent(config.accent) && accentTones(config.accent).dark ? "" : undefined}
+      style={accentStyle(config.accent)}
       data-icon-size={config.iconSize}
       data-testid="usp-box"
     >

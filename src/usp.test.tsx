@@ -52,6 +52,27 @@ describe("UspBox", () => {
     expect(box).toHaveAttribute("data-accent", "blue");
   });
 
+  it("setzt für die alten Akzentnamen keine Inline-Farben: das Stylesheet kennt sie", () => {
+    render(<UspBox config={config({ accent: "red" })} />);
+    expect(screen.getByTestId("usp-box").getAttribute("style")).toBeNull();
+  });
+
+  it("setzt eigene Akzentfarben als --usp-Variablen am Element", () => {
+    render(<UspBox config={config({ layout: "sidepanel", accent: "#2d6300" })} />);
+    const box = screen.getByTestId("usp-box");
+
+    expect(box).toHaveAttribute("data-accent", "custom");
+    expect(box.style.getPropertyValue("--usp-accent")).toBe("#2d6300");
+    expect(box.style.getPropertyValue("--usp-on-accent")).toBe("#ffffff");
+    expect(box.style.getPropertyValue("--usp-accent-soft")).toMatch(/^#[0-9a-f]{6}$/);
+    expect(box.style.getPropertyValue("--usp-accent-strong")).toMatch(/^#[0-9a-f]{6}$/);
+  });
+
+  it("macht Schrift auf hellen Akzentflächen dunkel", () => {
+    render(<UspBox config={config({ accent: "#ffedb0" })} />);
+    expect(screen.getByTestId("usp-box").style.getPropertyValue("--usp-on-accent")).not.toBe("#ffffff");
+  });
+
   it("kennzeichnet Punkte ohne Stichwort, damit das Zeichen zur Erläuterung ausrichtet", () => {
     render(<UspBox config={config({ items: [{ id: "a", title: "", text: "Nur Erläuterung" }, { id: "b", title: "Titel" }] })} />);
     const [textOnly, titled] = screen.getAllByRole("listitem");
