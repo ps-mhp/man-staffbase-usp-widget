@@ -44,7 +44,6 @@ $accents: (
 
   // Was die Elemente lesen; die Gestaltungen setzen davon nur, was abweicht.
   --usp-heading-color: #{man("text")};
-  --usp-heading-size: 28px;
   --usp-eyebrow-color: var(--usp-accent-strong);
   --usp-title-color: #{man("text")};
   --usp-text-color: #{man("text-muted")};
@@ -139,12 +138,8 @@ $icon-scales: (
   @include man-outshine-host {
     margin: 0 !important;
     padding: 0 !important;
-    font-family: man("font-head") !important;
-    font-size: var(--usp-heading-size) !important;
-    font-weight: 700 !important;
-    line-height: 1.2 !important;
-    text-transform: none !important;
-    letter-spacing: normal !important;
+    // Eine Größe für alle Gestaltungen und Breiten: H4 der MAN-Skala (20px).
+    @include man-type("h4", $important: true);
     color: var(--usp-heading-color) !important;
     text-wrap: balance;
   }
@@ -311,7 +306,6 @@ $icon-scales: (
 
 // Zweispaltig: Frage links, Antworten rechts untereinander mit Haarlinien.
 .man-usp--split {
-  --usp-heading-size: 32px;
   --usp-item-padding: #{man("space-4")} 0;
 
   display: grid;
@@ -397,7 +391,6 @@ $icon-scales: (
   --usp-icon-color: var(--usp-on-accent);
   --usp-icon-size: 18px;
   --usp-mark-size: 28px;
-  --usp-heading-size: 24px;
   --usp-eyebrow-color: #{man("text")};
 
   display: grid;
@@ -444,7 +437,6 @@ $icon-scales: (
 
 // Linienleiste: Titel mit Akzentlinie, Punkte in einer Zeile.
 .man-usp--linebar {
-  --usp-heading-size: 20px;
   --usp-item-padding: #{man("space-1")} #{man("space-5")};
   --usp-item-align: center;
   --usp-align-first-line: 0;
@@ -472,7 +464,6 @@ $icon-scales: (
 
 // Farbspalte mit Frage, Antworten rechts untereinander.
 .man-usp--sidepanel {
-  --usp-heading-size: 30px;
   --usp-heading-color: var(--usp-on-accent);
   --usp-item-padding: #{man("space-4")} 0;
   --usp-list-padding: #{man("space-2")} #{man("space-6")};
@@ -495,7 +486,6 @@ $icon-scales: (
 
 // Farbband oben, Punkte darunter nebeneinander.
 .man-usp--band {
-  --usp-heading-size: 22px;
   --usp-heading-color: var(--usp-on-accent);
   --usp-item-padding: #{man("space-5")};
 
@@ -518,7 +508,6 @@ $icon-scales: (
 
 // Frage links, Punkte als Leiste daneben, Akzentlinie oben.
 .man-usp--headbar {
-  --usp-heading-size: 24px;
   --usp-item-padding: #{man("space-5")};
 
   display: grid;
@@ -550,10 +539,6 @@ $icon-scales: (
 // Alles Zweispaltige stapelt, alle Leisten werden zu Listen mit Linien
 // dazwischen statt daneben.
 @media (max-width: 767px) {
-  .man-usp {
-    --usp-heading-size: 24px;
-  }
-
   .man-usp--split,
   .man-usp--sidepanel,
   .man-usp--linebar,
