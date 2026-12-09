@@ -1,6 +1,16 @@
 {
   "versions": [
     {
+      "version": "0.1.0-rc.17",
+      "date": "2026-12-09",
+      "entries": [
+        {
+          "type": "feat",
+          "text": "Überschrift in allen Gestaltungen als H4 (20px)"
+        }
+      ]
+    },
+    {
       "version": "0.1.0-rc.16",
       "date": "2026-12-01",
       "entries": [
@@ -103,16 +113,6 @@
         {
           "type": "feat",
           "text": "Builder-Modus für Leser:innen"
-        }
-      ]
-    },
-    {
-      "version": "0.1.0-rc.2",
-      "date": "2026-11-11",
-      "entries": [
-        {
-          "type": "fix",
-          "text": "eigenes Attribut usp-config statt config"
         }
       ]
     }
