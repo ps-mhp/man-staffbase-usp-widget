@@ -2,8 +2,8 @@
 
 1. Inserite il **box USP** nella pagina e aprite le sue
    impostazioni. L'editor occupa l'intero schermo.
-2. A sinistra sono presenti i **punti**. Clicca su **Nuovo punto** e inserisci
-   al centro la **parola chiave** e, facoltativamente, la **descrizione**. Ripeti
+2. A sinistra ci sono i **punti**. Clicca su **Nuovo punto** e inserisci
+   al centro **Parola chiave** e, facoltativamente, **Spiegazione**. Ripeti
    l’operazione per ogni vantaggio (fino a otto; tre o quattro sono quelli che
    funzionano meglio).
 3. Facoltativo: sotto **Icona**, clicca su **Scegli icona …**. A destra si apre
@@ -17,7 +17,7 @@
   ad esempio «Vantaggi per il cliente».
 6. In **Design** selezionate **Layout**, **Accento** e se visualizzare le **Icone**;
    in **Comportamento** attivate la **Modalità Builder**.
-7. Con **Desktop**, **Tablet** e **Mobile** in alto, verificate come il riquadro
-   appare sulla pagina.
+7. Con **Desktop**, **Tablet** e **Mobile** in alto, verificate come appare il riquadro
+   sulla pagina.
 8. Cliccate su **Applica** e salvate la pagina. **Annulla**
    elimina le modifiche; **Indietro** annulla l’ultima operazione.

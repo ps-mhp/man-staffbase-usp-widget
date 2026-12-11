@@ -11,7 +11,7 @@ Resposta: Os desenhos dos símbolos são carregados pela caixa logo a seguir ao 
 Atualize a página. Se o símbolo continuar a faltar, comunique-o indicando a página e
 o nome do símbolo.
 
-**Pergunta:** Escolhi um design no Construtor, mas após a atualização
+**Pergunta:** Escolhi um design no Builder, mas após a atualização
 este desapareceu.
 
 Resposta: O Builder é uma pré-visualização para os leitores e não guarda nada.

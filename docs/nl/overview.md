@@ -25,5 +25,5 @@ Er wordt daarbij niets opgeslagen.
 De editor opent in volledig scherm: links de **punten**, in het midden de velden
 van het geselecteerde punt (tekst en pictogram), rechts het paneel **USP-box** met de
 tabbladen **Inhoud**, **Ontwerp** en **Gedrag**. Via **Desktop**,
-**Tablet** en **Mobiel** bovenaan toont de editor de box zoals deze op de
+**Tablet** en **Mobiel** bovenaan toont de editor de box precies zoals deze op de
 pagina staat; alleen de breedte is afhankelijk van het scherm.

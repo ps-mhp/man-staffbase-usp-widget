@@ -9,14 +9,14 @@
 3. Opcional: en **Icono**, haz clic en **Seleccionar icono…**. A la derecha se abre
    la biblioteca de iconos; la búsqueda encuentra nombres en alemán e inglés,
    p. ej., «camión» o «calendario», y el filtro separa Craft, MAN y formas. Un
-   clic aplica el icono; **Sin icono** lo elimina.
+   clic aplica el icono, mientras que **Sin icono** lo elimina.
 4. Ordene los puntos arrastrando el controlador en la lista o con las flechas
    situadas encima del formulario. Allí también puede duplicar y eliminar un punto.
 5. A la derecha, en el panel **Cuadro USP**, introduzca en **Contenido** el **título**
   , por ejemplo, «¿Qué ventajas tiene para el cliente?», y, si es necesario, una **línea encima**,
-  por ejemplo, «Ventajas para el cliente».
-6. En **Diseño**, seleccione **Maquetación**, **Acentuado** y si se muestran **iconos**;
-   en **Comportamiento**, active el **modo Builder**.
+  por ejemplo, «Beneficios para el cliente».
+6. En **Diseño**, selecciona **Maquetación**, **Acentuado** y si se muestran **iconos**;
+   en **Comportamiento**, activa el **modo Builder**.
 7. Con **Ordenador**, **Tableta** y **Móvil** en la parte superior, compruebe cómo queda el recuadro en
    la página.
 8. Haga clic en **Aplicar** y guarde la página. **Cancelar**

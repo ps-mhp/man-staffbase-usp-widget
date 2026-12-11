@@ -3,7 +3,7 @@
 The USP Box summarizes the benefits of a product or offer in a few points:
 a question such as “What’s in it for the customer?” and below or next to it
 the answers, each as a keyword with a brief explanation and, if desired, with
-an icon from the icon library (Craft Icons, MAN Symbol Font, and
+a symbol from the icon library (Craft Icons, MAN Symbol Font, and
 basic shapes).
 
 ## What Readers See

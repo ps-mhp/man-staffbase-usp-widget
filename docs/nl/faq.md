@@ -2,7 +2,7 @@
 
 **Vraag:** Het vakje verschijnt niet op de pagina.
 
-Antwoord: Er moet ten minste één punt met een trefwoord of toelichting in staan.
+Antwoord: Er moet minstens één punt met een trefwoord of toelichting in staan.
 Een kopje alleen wordt niet weergegeven.
 
 **Vraag:** Er ontbreekt een symbool, terwijl er wel een is geselecteerd.

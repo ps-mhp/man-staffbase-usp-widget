@@ -7,7 +7,7 @@ Sam nagłówek nie jest wyświetlany.
 
 **Pytanie:** Brakuje symbolu, mimo że został wybrany.
 
-Odpowiedź: Grafiki symboli są ładowane przez ramkę tuż po tekście.
+Odpowiedź: Grafiki symboli są ładowane przez ramkę chwilę po wyświetleniu tekstu.
 Odśwież stronę. Jeśli symbol nadal nie jest widoczny, zgłoś to, podając adres strony i
 nazwę symbolu.
 
@@ -21,4 +21,4 @@ układ oraz kolor.
 **Pytanie:** Czy teksty są również tłumaczone?
 
 Odpowiedź: Tak. Nagłówek, wiersz powyżej, słowa kluczowe i objaśnienia są
-przetwarzane przez tłumaczenie treści; układ, kolor i ikony pozostają bez zmian.
+przetwarzane przez tłumaczenie treści; układ, kolor i symbole pozostają bez zmian.

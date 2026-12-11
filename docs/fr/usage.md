@@ -11,9 +11,9 @@
    par exemple « Camion » ou « Calendrier », le filtre distingue Craft, MAN et les formes. Un
    clic permet d’appliquer l’icône, **Pas d’icône** la supprime.
 4. Réorganisez les points en les faisant glisser à l’aide de la poignée dans la liste ou à l’aide des flèches
-   situées au-dessus du formulaire. C’est également là que vous pouvez dupliquer ou supprimer un point.
+   situées au-dessus du formulaire. Vous pouvez également y dupliquer ou supprimer un point.
 5. À droite, dans le panneau **USP-Box**, saisissez sous **Contenu** le **titre**
-  , par exemple « Quels avantages pour le client ? », et si nécessaire une **ligne au-dessus**,
+  , par exemple « Quels avantages pour le client ? », et, si nécessaire, une **ligne au-dessus**,
   par exemple « Avantages pour le client ».
 6. Sous **Mise en page**, sélectionnez la **mise en page**, la **couleur d’accent** et indiquez si les **icônes**
    doivent s’afficher ; sous **Comportement**, activez le **mode Builder**.

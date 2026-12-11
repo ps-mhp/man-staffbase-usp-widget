@@ -20,4 +20,4 @@
 7. Com **Desktop**, **Tablet** e **Móvel** na parte superior, verifique como a caixa fica
    na página.
 8. Clique em **Aplicar** e guarde a página. **Cancelar**
-   descarta as alterações; **Reverter** anula o último passo.
+   rejeita as alterações; **Reverter** anula o último passo.

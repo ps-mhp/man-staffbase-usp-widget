@@ -1,6 +1,16 @@
 {
   "versions": [
     {
+      "version": "0.1.0-rc.19",
+      "date": "2026-12-11",
+      "entries": [
+        {
+          "type": "feat",
+          "text": "Hintergrund, Rahmen und Akzentfarbe getrennt wählbar"
+        }
+      ]
+    },
+    {
       "version": "0.1.0-rc.18",
       "date": "2026-12-11",
       "entries": [
@@ -99,20 +109,6 @@
         {
           "type": "feat",
           "text": "Gestaltung \"Haekchen mit Kopflinie\""
-        }
-      ]
-    },
-    {
-      "version": "0.1.0-rc.4",
-      "date": "2026-11-18",
-      "entries": [
-        {
-          "type": "feat",
-          "text": "Editor im Vollbild-Modal mit Punkteliste und Panel"
-        },
-        {
-          "type": "feat",
-          "text": "Prüfung und Statustext für den Rahmen"
         }
       ]
     }

@@ -9,7 +9,7 @@ formas básicas).
 ## O que os leitores veem
 
 Dependendo do **design** escolhido, uma de oito formas: duas colunas, mosaicos,
-marcas de verificação numa área, marcas de verificação com linha superior, barra de linhas, coluna colorida, faixa colorida
+marcas de verificação sobre uma área, marcas de verificação com linha superior, barra de linhas, coluna colorida, faixa colorida
 ou título da pergunta com barra. A **cor de destaque** (vermelho, cinzento ou azul) dá cor às linhas, áreas e
 símbolos. No telemóvel, todos os designs são empilhados numa única coluna.
 

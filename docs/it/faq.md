@@ -15,7 +15,7 @@ il nome dell’icona.
 è sparito.
 
 Risposta: Il Builder è un’anteprima per i lettori e non salva nulla.
-Per modificare il riquadro in modo permanente, apritelo nell’Editor e selezionate lì
+Per modificare il riquadro in modo permanente, apritelo nell’editor e selezionate lì
 il layout e il colore.
 
 **Domanda:** Anche i testi vengono tradotti?

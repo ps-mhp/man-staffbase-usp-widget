@@ -11,7 +11,7 @@ Réponse : Les illustrations des icônes sont chargées par l'encadré peu aprè
 Actualisez la page. Si l'icône est toujours manquante, signalez-le en indiquant la page et
 le nom de l'icône.
 
-**Question :** J'ai choisi un thème dans le Builder, mais après avoir actualisé la page,
+**Question :** J'ai choisi un thème dans le générateur, mais après l'actualisation,
 il a disparu.
 
 Réponse : Le Builder est un aperçu destiné aux lecteurs et ne sauvegarde rien.

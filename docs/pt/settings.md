@@ -2,10 +2,12 @@
 
 | Definição | Descrição |
 | --- | --- |
-| Layout (separador «Apresentação») | Duas colunas (predefinição), mosaicos, caixas de seleção na área, caixas de seleção com linha superior, barra de linhas, coluna de cores, faixa de cores, cabeçalho de pergunta com barra. Ao alterar o layout, todos os textos são mantidos. |
-| Destaque (separador «Design») | Vermelho (predefinição), cinzento ou azul — as cores da MAN-CI. |
-| Mostrar ícones (separador «Design») | Ativado (predefinição). Desativado oculta todos os ícones; as listas de caixinhas de seleção mostram então a caixinha em todo o lado, enquanto a opção «Caixinha de seleção com linha superior» não apresenta qualquer símbolo acima da pergunta. |
-| Modo Construtor (separador «Comportamento») | Desativado (predefinição). Ativado mostra uma barra acima da caixa, com a qual os leitores podem alterar eles próprios o design, a cor e os ícones e ver o resultado imediatamente. A escolha aplica-se apenas à sua própria visualização e não é guardada; «Repor» volta à versão predefinida. |
+| Layout (separador «Design») | Duas colunas (predefinição), mosaicos, caixas de seleção na área, caixas de seleção com linha superior, barra de linhas, coluna de cor, faixa de cor, cabeçalho de pergunta com barra. Ao alterar o layout, todos os textos são mantidos. |
+| Fundo (separador «Design») | Padrão do design (predefinição), uma cor da paleta CI, uma cor personalizada ou transparente. Em áreas escuras, a fonte torna-se automaticamente clara. |
+| Moldura (separador «Design») | Botão: a coluna de cor e a faixa de cor vêm ativadas de fábrica; os restantes elementos de design estão desativados. Quando ativado, é possível selecionar a cor da moldura (paleta CI, cor personalizada ou transparente). |
+| Cor de destaque (separador «Design») | Vermelho (padrão), uma cor da paleta CI ou uma cor personalizada — para áreas de ícones, caixas de seleção e linhas. |
+| Mostrar ícones (separador «Design») | Ativado (predefinição). Desativado oculta todos os ícones; as listas de caixas de seleção mostram então a caixa de seleção em todo o lado; «Caixa de seleção com linha superior» não apresenta nenhum símbolo acima da pergunta. |
+| Modo Construtor (separador «Comportamento») | Desativado (predefinição). Ativado exibe uma barra acima da caixa, com a qual os leitores podem alterar eles próprios o design, a cor e os ícones e ver o resultado imediatamente. A escolha aplica-se apenas à sua própria visualização e não é guardada; «Reiniciar» volta à versão predefinida. |
 | Linha acima (separador «Conteúdo») | Opcional: uma linha curta acima do título. |
 | Símbolo acima do título (separador «Conteúdo») | Apenas com «Caixa de seleção com linha superior»: um ícone da biblioteca de ícones numa cor de destaque acima da pergunta. Opcional. |
 | Título (separador «Conteúdo») | A pergunta ou o título da caixa. |

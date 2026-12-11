@@ -7,11 +7,11 @@ Un título por sí solo no se muestra.
 
 **Pregunta:** Falta un símbolo donde se ha seleccionado uno.
 
-Respuesta: Los dibujos de los iconos se cargan en el recuadro poco después del texto.
+Respuesta: Los iconos se cargan en el recuadro poco después del texto.
 Actualiza la página. Si el icono sigue sin aparecer, notifícalo indicando la página y
 el nombre del icono.
 
-**Pregunta:** He elegido un diseño en el generador, pero tras actualizar la página
+**Pregunta:** He seleccionado un diseño en el generador, pero tras actualizar la página
 ha desaparecido.
 
 Respuesta: El «Builder» es una vista previa para los lectores y no guarda nada.
@@ -21,4 +21,4 @@ el diseño y el color.
 **Pregunta:** ¿Se traducen también los textos?
 
 Respuesta: Sí. El título, la línea superior, las palabras clave y las explicaciones pasan
-por la traducción de contenidos; el diseño, el color y los iconos permanecen iguales.
+por la traducción de contenidos; el diseño, el color y los iconos permanecen igual.

@@ -11,9 +11,9 @@ kształtów podstawowych).
 W zależności od wybranego **układu** jeden z ośmiu formatów: dwukolumnowy, kafelki,
 haczyki na tle, haczyki z linią górną, pasek liniowy, kolumna kolorowa, pasek kolorowy
 lub nagłówek z pytaniem i paskiem. **Kolor akcentujący** (czerwony, szary lub niebieski) nadaje barwę liniom, polom i
-symbolom. Na telefonie wszystkie układy układają się w jedną kolumnę.
+symbolom. Na telefonie wszystkie układy są ułożone w jedną kolumnę.
 
-Bez zaznaczenia pola nie zostanie wyświetlone.
+Bez zaznaczenia pól wyboru ramka nie jest wyświetlana.
 
 W **trybie kreatora** nad polem znajduje się pasek z opcjami układu, koloru i
 symboli. Czytelnicy mogą samodzielnie przełączać między opcjami i natychmiast widzą wynik —
@@ -24,6 +24,6 @@ Nic nie jest przy tym zapisywane.
 
 Edytor otwiera się w trybie pełnoekranowym: po lewej stronie znajdują się **punkty**, pośrodku pola
 wybranego punktu (tekst i ikona), a po prawej panel **Pole USP** z
-zakładkami **Treść**, **Projekt** oraz **Zachowanie**. Dzięki opcjom **Komputer stacjonarny**,
+zakładkami **Treść**, **Projekt** i **Zachowanie**. Dzięki opcjom **Komputer stacjonarny**,
 **Tablet** i **Telefon komórkowy** w nagłówku edytor wyświetla okienko tak, jak wygląda ono na
 stronie; jedynie szerokość zależy od rozmiaru ekranu.
