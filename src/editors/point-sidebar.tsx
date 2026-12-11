@@ -23,6 +23,7 @@ import { Minus } from "lucide-react";
 import { useConfigShell } from "@man/config-ui/shell/shell-context";
 import { ItemList, type ListItem } from "@man/config-ui/sidebar/item-list";
 import { SidebarPanel } from "@man/config-ui/sidebar/sidebar-panel";
+import { simpleRichTextToPlain } from "@man/config-ui/rich-text/simple-rich-text";
 
 import { iconById } from "@shared/icons/catalog";
 import { IconGlyph } from "@shared/icons/icon-glyph";
@@ -54,10 +55,12 @@ function Thumb({ name }: { name: string | undefined }): ReactElement {
 function listItems(items: readonly UspItem[], issuesVisible: boolean): ListItem[] {
   return items.map((item) => {
     const icon = iconById(item.icon);
-    const empty = item.title.trim() === "" && (item.text ?? "").trim() === "";
+    // Die Erläuterung ist Markup; die Zeile zeigt nur ihren Text.
+    const text = simpleRichTextToPlain(item.text).replace(/\s+/g, " ");
+    const empty = item.title.trim() === "" && text === "";
     return {
       id: item.id,
-      label: item.title.trim() === "" ? (item.text ?? "Neuer Punkt") : item.title,
+      label: item.title.trim() === "" ? text || "Neuer Punkt" : item.title,
       description: icon === undefined ? "Ohne Icon" : `Icon ${icon.name}`,
       thumbnail: <Thumb name={item.icon} />,
       invalid: issuesVisible && empty,

@@ -23,6 +23,12 @@ describe("normalizeAccent", () => {
     expect(normalizeAccent("#fa0")).toBe("#ffaa00");
   });
 
+  it("lässt „transparent“ gelten, auch aus der Farbwahl", () => {
+    expect(normalizeAccent("transparent")).toBe("transparent");
+    expect(accentFromHex("transparent")).toBe("transparent");
+    expect(accentTones("transparent")).toMatchObject({ accent: "transparent", soft: "transparent", on: "#1e2832" });
+  });
+
   it("verwirft alles andere", () => {
     for (const bad of ["pink", "", "#12", "red; background:url(x)", "url(javascript:1)", 7, null, undefined, {}]) {
       expect(normalizeAccent(bad)).toBeNull();

@@ -106,6 +106,15 @@ describe("UspEditor", () => {
     expect(screen.getByTestId("usp-accent-name")).toHaveTextContent("Erfolg");
   });
 
+  it("bietet „Transparent“ als Akzentfarbe", async () => {
+    const h = setup(withItems());
+    await openTab("Gestaltung");
+    await userEvent.click(screen.getByTestId("usp-accent-options"));
+    await userEvent.click(screen.getByTestId("usp-accent-transparent"));
+    expect(h.latest().accent).toBe("transparent");
+    expect(screen.getByTestId("usp-accent-name")).toHaveTextContent("Transparent");
+  });
+
   it("legt die Markenfarben auf ihren alten Namen, damit das Attribut gleich bleibt", async () => {
     const h = setup(withItems());
     await openTab("Gestaltung");
@@ -215,6 +224,12 @@ describe("UspEditor", () => {
 
     await userEvent.click(within(field).getByRole("button", { name: "Kein Icon" }));
     expect(h.latest().items[0]).not.toHaveProperty("icon");
+  });
+
+  it("zeigt in der Liste den Text der Erläuterung ohne Markup", () => {
+    setup({ ...emptyConfig(), items: [{ id: "a", title: "", text: "<p>Großes <strong>Volumen</strong></p>" }] });
+    expect(screen.getByRole("complementary", { name: "Punkte" })).toHaveTextContent("Großes Volumen");
+    expect(screen.queryByText(/<p>/)).not.toBeInTheDocument();
   });
 
   it("zeigt in der Liste das Icon alter Namen weiter", () => {

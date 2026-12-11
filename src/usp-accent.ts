@@ -25,10 +25,10 @@
  */
 
 import type { CSSProperties } from "react";
-import { normalizeHexColor } from "@man/config-ui/toolbar/colors";
+import { TRANSPARENT, normalizeHexColor } from "@man/config-ui/toolbar/colors";
 
-/** Einer der alten Namen, oder ein Hex-Wert `#rrggbb` in Kleinbuchstaben. */
-export type UspAccent = "red" | "grey" | "blue" | `#${string}`;
+/** Einer der alten Namen, `transparent` oder ein Hex-Wert `#rrggbb` in Kleinbuchstaben. */
+export type UspAccent = "red" | "grey" | "blue" | "transparent" | `#${string}`;
 
 /** Die alten Namen in der Reihenfolge der Builder-Leiste. */
 export const LEGACY_ACCENTS = ["red", "grey", "blue"] as const;
@@ -57,7 +57,7 @@ export const isLegacyAccent = (value: unknown): value is LegacyAccent =>
 
 /** Der gespeicherte Wert, wenn er gültig ist (alter Name oder Hex), sonst `null`. */
 export function normalizeAccent(value: unknown): UspAccent | null {
-  if (isLegacyAccent(value)) return value;
+  if (isLegacyAccent(value) || value === TRANSPARENT) return value;
   // Nur mit `#`: „bad“ wäre sonst ein gültiger Farbwert.
   if (typeof value !== "string" || !value.trim().startsWith("#")) return null;
   return normalizeHexColor(value) as UspAccent | null;
@@ -69,6 +69,7 @@ export const accentHex = (accent: UspAccent): string => (isLegacyAccent(accent) 
 /** Aus der Farbwahl: die Markenfarben zurück auf ihren Namen, damit das Attribut gleich bleibt. */
 export function accentFromHex(hex: string): UspAccent {
   const value = normalizeHexColor(hex);
+  if (hex === TRANSPARENT) return TRANSPARENT;
   if (value === null) return DEFAULT_ACCENT;
   return LEGACY_ACCENTS.find((name) => LEGACY_TONES[name].accent === value) ?? (value as UspAccent);
 }
@@ -112,6 +113,8 @@ export interface AccentTones {
 
 /** Die Töne zu einer Akzentfarbe; die alten Namen behalten ihre bisherigen. */
 export function accentTones(accent: UspAccent): AccentTones {
+  // Ohne Fläche und Quadrate: Zeichen und Zeile darüber in Schriftfarbe.
+  if (accent === TRANSPARENT) return { accent: TRANSPARENT, strong: DARK_TEXT, soft: TRANSPARENT, on: DARK_TEXT, dark: false };
   const base = isLegacyAccent(accent) ? LEGACY_TONES[accent] : null;
   const hex = accentHex(accent);
 

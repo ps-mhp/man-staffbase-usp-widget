@@ -177,6 +177,7 @@ function AccentField({ value, onChange }: { value: UspAccent; onChange: (accent:
             glyph={<Palette className="size-4" aria-hidden />}
             standardBar={accentHex(DEFAULT_ACCENT)}
             recent={isLegacyAccent(value) ? [] : [value]}
+            transparent
           />
         </span>
         <span className="text-[13px] text-foreground" data-testid="usp-accent-name">
