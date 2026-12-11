@@ -29,6 +29,7 @@ import { normalizeIconId } from "@shared/icons/icon-id";
 import { useIconMasks } from "@shared/icons/use-icon-stylesheet";
 import { accentStyle, accentTones, isLegacyAccent } from "./usp-accent";
 import { UspConfig, UspItem, UspLayout, hasContent } from "./usp-model";
+import { surfaceAttributes } from "./usp-surface";
 import uspCss from "./styles/usp.scss";
 
 export const USP_WIDGET_TAG = "usp-widget";
@@ -100,13 +101,15 @@ export function UspBox({ config }: UspBoxProps): React.ReactElement | null {
   const headIcon = config.layout === "checkline" && config.showIcons ? (normalizeIconId(config.headIcon) ?? undefined) : undefined;
   // Nur die Zeichnungen, die die Box zeigt; nachgeladen, erst wenn es Icons gibt.
   const iconCss = useIconMasks([headIcon, ...config.items.map((item) => itemIconName(item, config))]);
+  const { style: surfaceStyle, ...surface } = surfaceAttributes(config.background, config.border);
 
   return (
     <section
       className={`man-usp ${LAYOUT_CLASS[config.layout]}`}
       data-accent={isLegacyAccent(config.accent) ? config.accent : "custom"}
       data-accent-dark={!isLegacyAccent(config.accent) && accentTones(config.accent).dark ? "" : undefined}
-      style={accentStyle(config.accent)}
+      {...surface}
+      style={{ ...accentStyle(config.accent), ...surfaceStyle }}
       data-icon-size={config.iconSize}
       data-testid="usp-box"
     >

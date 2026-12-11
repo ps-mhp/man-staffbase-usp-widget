@@ -20,6 +20,7 @@ import {
   parseConfig,
   serializeConfigJson,
   type UspAccent,
+  type UspConfig,
 } from "./usp-model";
 
 const json = (value: unknown): string => JSON.stringify(value);
@@ -124,6 +125,24 @@ describe("Schreiben", () => {
     expect(written).not.toContain("builder");
     expect(written).not.toContain("eyebrow");
     expect(written).not.toContain('"text"');
+  });
+});
+
+describe("Hintergrund und Rahmen", () => {
+  it("liest Hex, „transparent“ und abgeschalteten Rahmen und verwirft anderes", () => {
+    const read = (background: unknown, border: unknown): UspConfig =>
+      parseConfig(JSON.stringify({ heading: "H", items: [{ title: "A" }], background, border }));
+    expect(read("#EAEDF3", false)).toMatchObject({ background: "#eaedf3", border: false });
+    expect(read("transparent", "transparent")).toMatchObject({ background: "transparent", border: "transparent" });
+    const bad = read("red", "url(x)");
+    expect(bad).not.toHaveProperty("background");
+    expect(bad).not.toHaveProperty("border");
+  });
+
+  it("übersteht den Round-Trip und lässt „Standard der Gestaltung“ weg", () => {
+    const config: UspConfig = { ...emptyConfig(), items: [{ id: "a", title: "A" }], background: "transparent", border: false };
+    expect(parseConfig(encodeConfigAttribute(config))).toMatchObject({ background: "transparent", border: false });
+    expect(JSON.parse(serializeConfigJson({ ...config, background: undefined, border: undefined }))).not.toHaveProperty("border");
   });
 });
 

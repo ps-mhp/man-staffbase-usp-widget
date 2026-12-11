@@ -99,6 +99,9 @@ const contrast = (a: string, b: string): number => {
   return (light! + 0.05) / (dark! + 0.05);
 };
 
+/** Weiß oder MAN Text, je nachdem, was auf `hex` besser lesbar ist. */
+export const readableOn = (hex: string): string => (contrast(hex, WHITE) >= contrast(hex, DARK_TEXT) ? WHITE : DARK_TEXT);
+
 export interface AccentTones {
   accent: string;
   /** Betonung (Zeile darüber): dunkler als der Akzent, lesbar auf Weiß. */
@@ -127,7 +130,7 @@ export function accentTones(accent: UspAccent): AccentTones {
     }
   }
   const soft = base?.soft ?? mix(hex, WHITE, 0.88);
-  const on = contrast(hex, WHITE) >= contrast(hex, DARK_TEXT) ? WHITE : DARK_TEXT;
+  const on = readableOn(hex);
   return { accent: hex, strong, soft, on, dark: luminance(hex) < DARK_ACCENT_LUMINANCE };
 }
 

@@ -106,13 +106,47 @@ describe("UspEditor", () => {
     expect(screen.getByTestId("usp-accent-name")).toHaveTextContent("Erfolg");
   });
 
-  it("bietet „Transparent“ als Akzentfarbe", async () => {
+  it("bietet „Transparent“ beim Hintergrund, nicht beim Akzent", async () => {
     const h = setup(withItems());
     await openTab("Gestaltung");
     await userEvent.click(screen.getByTestId("usp-accent-options"));
-    await userEvent.click(screen.getByTestId("usp-accent-transparent"));
-    expect(h.latest().accent).toBe("transparent");
-    expect(screen.getByTestId("usp-accent-name")).toHaveTextContent("Transparent");
+    expect(screen.queryByTestId("usp-accent-transparent")).not.toBeInTheDocument();
+    await userEvent.keyboard("{Escape}");
+
+    expect(screen.getByTestId("usp-background-name")).toHaveTextContent("Standard der Gestaltung");
+    await userEvent.click(screen.getByTestId("usp-background-options"));
+    await userEvent.click(screen.getByTestId("usp-background-transparent"));
+    expect(h.latest().background).toBe("transparent");
+
+    await userEvent.click(screen.getByTestId("usp-background-options"));
+    await userEvent.click(screen.getByTestId("usp-background-swatch-eaedf3"));
+    expect(h.latest().background).toBe("#eaedf3");
+
+    await userEvent.click(screen.getByTestId("usp-background-options"));
+    await userEvent.click(screen.getByTestId("usp-background-reset"));
+    expect(h.latest()).not.toHaveProperty("background");
+  });
+
+  it("schaltet den Rahmen ein, färbt ihn und schaltet ihn wieder ab", async () => {
+    const h = setup(withItems());
+    await openTab("Gestaltung");
+    expect(screen.queryByTestId("usp-border-options")).not.toBeInTheDocument();
+
+    await userEvent.click(screen.getByTestId("usp-border-toggle"));
+    expect(h.latest().border).toBe("#cbd3dc");
+    await userEvent.click(screen.getByTestId("usp-border-options"));
+    await userEvent.click(screen.getByTestId("usp-border-transparent"));
+    expect(h.latest().border).toBe("transparent");
+
+    await userEvent.click(screen.getByTestId("usp-border-toggle"));
+    expect(h.latest().border).toBe(false);
+    expect(screen.queryByTestId("usp-border-options")).not.toBeInTheDocument();
+  });
+
+  it("zeigt den Rahmen der Farbspalte als eingeschaltet", async () => {
+    setup({ ...withItems(), layout: "sidepanel" });
+    await openTab("Gestaltung");
+    expect(screen.getByTestId("usp-border-toggle")).toBeChecked();
   });
 
   it("legt die Markenfarben auf ihren alten Namen, damit das Attribut gleich bleibt", async () => {

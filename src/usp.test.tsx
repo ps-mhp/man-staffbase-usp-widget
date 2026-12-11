@@ -68,6 +68,29 @@ describe("UspBox", () => {
     expect(box.style.getPropertyValue("--usp-accent-strong")).toMatch(/^#[0-9a-f]{6}$/);
   });
 
+  it("setzt Hintergrund und Rahmen der Redaktion am Element, helle Schrift auf dunkler Fläche", () => {
+    render(<UspBox config={config({ layout: "tiles", background: "#303c49", border: "#e40045" })} />);
+    const box = screen.getByTestId("usp-box");
+
+    expect(box).toHaveAttribute("data-background", "color");
+    expect(box).toHaveAttribute("data-background-dark");
+    expect(box).toHaveAttribute("data-border", "color");
+    expect(box).toHaveAttribute("data-surface");
+    expect(box.style.getPropertyValue("--usp-background")).toBe("#303c49");
+    expect(box.style.getPropertyValue("--usp-on-background")).toBe("#ffffff");
+    expect(box.style.getPropertyValue("--usp-frame")).toBe("#e40045");
+  });
+
+  it("zeigt bei transparentem Hintergrund und abgeschaltetem Rahmen keine Fläche", () => {
+    render(<UspBox config={config({ layout: "checklist", background: "transparent", border: false })} />);
+    const box = screen.getByTestId("usp-box");
+
+    expect(box).toHaveAttribute("data-background", "transparent");
+    expect(box).toHaveAttribute("data-border", "none");
+    expect(box).not.toHaveAttribute("data-surface");
+    expect(box).not.toHaveAttribute("data-background-dark");
+  });
+
   it("macht Schrift auf hellen Akzentflächen dunkel", () => {
     render(<UspBox config={config({ accent: "#ffedb0" })} />);
     expect(screen.getByTestId("usp-box").style.getPropertyValue("--usp-on-accent")).not.toBe("#ffffff");

@@ -13,7 +13,7 @@
 
 /**
  * Das Panel „USP-Box“ rechts: Kopf der Box (Inhalt), Gestaltung mit Layout,
- * Akzent und Icons, und das Verhalten (Builder-Modus). Drei Reiter wie im
+ * Farben (Hintergrund, Rahmen, Akzent) und Icons, und das Verhalten (Builder-Modus). Drei Reiter wie im
  * Screen; kleine Wahlen als Pills, An/Aus als Schalterzeile mit Hinweis.
  */
 
@@ -27,11 +27,13 @@ import { InspectorPanel } from "@man/config-ui/inspector/inspector-panel";
 import { Input } from "@man/config-ui/primitives/input";
 import { cn } from "@man/config-ui/primitives/utils";
 import { ColorTool } from "@man/config-ui/toolbar/color-tool";
-import { Palette } from "lucide-react";
+import { colorName } from "@man/config-ui/toolbar/colors";
+import { PaintBucket, Palette, Square } from "lucide-react";
 
 import { ICON_SIZE_LABELS, LAYOUT_LABELS, accentTitle } from "../labels";
 import { IconField } from "@shared/icons/icon-field";
-import { DEFAULT_ACCENT, UspAccent, accentFromHex, accentHex, isLegacyAccent } from "../usp-accent";
+import { DEFAULT_ACCENT, accentFromHex, accentHex, isLegacyAccent } from "../usp-accent";
+import { DEFAULT_FRAME_COLOR, hasFrame } from "../usp-surface";
 import { USP_ICON_SIZES, USP_LAYOUTS, UspConfig, UspIconSize, UspLayout } from "../usp-model";
 
 export interface UspInspectorProps {
@@ -158,36 +160,103 @@ function ContentTab({ value, onChange }: UspInspectorProps): ReactElement {
   );
 }
 
-/** Akzentfarbe: die Farbwahl der Werkzeugleisten (MAN CI, Status, eigene Farbe); „Standard“ ist MAN Rot. */
-function AccentField({ value, onChange }: { value: UspAccent; onChange: (accent: UspAccent) => void }): ReactElement {
+interface ColorFieldProps {
+  label: string;
+  /** Erklärt, was die Farbe färbt. */
+  hint: string;
+  /** Name der gesetzten Farbe neben dem Werkzeug. */
+  name: string;
+  /** Der Name trägt `${testId}-name`. */
+  testId: string;
+  children: ReactElement;
+}
+
+/** Ein Farbfeld: Name, Farbwahl der Werkzeugleisten, gewählte Farbe, Hinweis. */
+function ColorField({ label, hint, name, testId, children }: ColorFieldProps): ReactElement {
   const labelId = useId();
   return (
     <div className="flex flex-col gap-1.5">
       <span id={labelId} className="text-[13px] font-semibold text-foreground">
-        Akzentfarbe
+        {label}
       </span>
       <div role="group" aria-labelledby={labelId} className="flex items-center gap-2">
-        <span className="inline-flex rounded-md border bg-background px-1 py-0.5">
-          <ColorTool
-            testId="usp-accent"
-            label="Akzentfarbe"
-            value={accentHex(value)}
-            onChange={(hex) => onChange(accentFromHex(hex))}
-            onClear={value === DEFAULT_ACCENT ? undefined : () => onChange(DEFAULT_ACCENT)}
-            glyph={<Palette className="size-4" aria-hidden />}
-            standardBar={accentHex(DEFAULT_ACCENT)}
-            recent={isLegacyAccent(value) ? [] : [value]}
-            transparent
-          />
-        </span>
-        <span className="text-[13px] text-foreground" data-testid="usp-accent-name">
-          {accentTitle(value)}
+        <span className="inline-flex rounded-md border bg-background px-1 py-0.5">{children}</span>
+        <span className="text-[13px] text-foreground" data-testid={`${testId}-name`}>
+          {name}
         </span>
       </div>
-      <p className="text-[13px] text-muted-foreground">
-        Linien, Flächen und Zeichen der Box. Schrift auf der Farbfläche wird automatisch hell oder dunkel.
-      </p>
+      <p className="text-[13px] text-muted-foreground">{hint}</p>
     </div>
+  );
+}
+
+/** Ohne Wert statt mit `undefined`: so bleibt das Attribut schlank. */
+function withSurface(config: UspConfig, key: "background" | "border", value: string | false | undefined): UspConfig {
+  const { [key]: _dropped, ...rest } = config;
+  void _dropped;
+  return value === undefined ? rest : { ...rest, [key]: value };
+}
+
+/** Hintergrund, Rahmen und Akzent: je eine Farbwahl der Werkzeugleisten (MAN CI, Status, eigene Farbe). */
+function ColorsSection({ value, onChange }: UspInspectorProps): ReactElement {
+  const framed = hasFrame(value.layout, value.border);
+  const frameColor = typeof value.border === "string" ? value.border : DEFAULT_FRAME_COLOR;
+  return (
+    <section aria-label="Farben" className="flex flex-col gap-4">
+      <ColorField
+        label="Hintergrund"
+        testId="usp-background"
+        name={value.background === undefined ? "Standard der Gestaltung" : colorName(value.background)}
+        hint="Fläche hinter der Box. „Standard“ lässt die Gestaltung entscheiden; auf dunklen Flächen wird die Schrift hell."
+      >
+        <ColorTool
+          testId="usp-background"
+          label="Hintergrund"
+          value={value.background}
+          onChange={(color) => onChange(withSurface(value, "background", color))}
+          onClear={value.background === undefined ? undefined : () => onChange(withSurface(value, "background", undefined))}
+          glyph={<PaintBucket className="size-4" aria-hidden />}
+          standardBar="var(--border)"
+          transparent
+        />
+      </ColorField>
+      <SwitchRow
+        label="Rahmen"
+        hint="Eine Linie um die ganze Box."
+        checked={framed}
+        onCheckedChange={(on) => onChange(withSurface(value, "border", on ? frameColor : false))}
+        data-testid="usp-border-toggle"
+      />
+      {framed && (
+        <ColorField label="Rahmenfarbe" testId="usp-border" name={colorName(frameColor)} hint="Farbe der Linie um die Box.">
+          <ColorTool
+            testId="usp-border"
+            label="Rahmenfarbe"
+            value={frameColor}
+            onChange={(color) => onChange(withSurface(value, "border", color))}
+            glyph={<Square className="size-4" aria-hidden />}
+            transparent
+          />
+        </ColorField>
+      )}
+      <ColorField
+        label="Akzentfarbe"
+        testId="usp-accent"
+        name={accentTitle(value.accent)}
+        hint="Icon-Flächen, Linien und Zeichen der Box. Schrift auf der Farbfläche wird automatisch hell oder dunkel."
+      >
+        <ColorTool
+          testId="usp-accent"
+          label="Akzentfarbe"
+          value={accentHex(value.accent)}
+          onChange={(hex) => onChange({ ...value, accent: accentFromHex(hex) })}
+          onClear={value.accent === DEFAULT_ACCENT ? undefined : () => onChange({ ...value, accent: DEFAULT_ACCENT })}
+          glyph={<Palette className="size-4" aria-hidden />}
+          standardBar={accentHex(DEFAULT_ACCENT)}
+          recent={isLegacyAccent(value.accent) ? [] : [value.accent]}
+        />
+      </ColorField>
+    </section>
   );
 }
 
@@ -195,7 +264,7 @@ function DesignTab({ value, onChange }: UspInspectorProps): ReactElement {
   return (
     <div className="flex flex-col gap-5">
       <LayoutField value={value.layout} onChange={(layout) => onChange({ ...value, layout })} />
-      <AccentField value={value.accent} onChange={(accent) => onChange({ ...value, accent })} />
+      <ColorsSection value={value} onChange={onChange} />
       <SwitchRow
         label="Icons zeigen"
         hint="Aus blendet alle Icons aus; die Häkchenlisten zeigen dann überall das Häkchen."

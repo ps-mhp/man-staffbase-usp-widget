@@ -116,6 +116,27 @@ $icon-scales: (
   --usp-eyebrow-color: #{man("text-muted")};
 }
 
+// --- Hintergrund und Rahmen der Redaktion ---------------------------------------
+// Ohne Wahl entscheidet die Gestaltung. Die Werte setzt `usp-surface.ts` als
+// Variablen am Element; Attribut und Klasse schlagen die Gestaltungen.
+.man-usp[data-background] {
+  background: var(--usp-background);
+}
+
+// Dunkle Fläche: Schrift hell, die Farbe kommt aus `usp-surface.ts`.
+.man-usp[data-background-dark] {
+  --usp-heading-color: var(--usp-on-background);
+  --usp-eyebrow-color: var(--usp-on-background);
+  --usp-title-color: var(--usp-on-background);
+  --usp-text-color: var(--usp-on-background);
+}
+
+// Ein eigener Rahmen liegt innen auf der Kante: er verträgt sich mit den
+// Linien der Gestaltungen (Akzentkante oben, Haarlinie unten).
+.man-usp[data-border="color"] {
+  box-shadow: inset 0 0 0 1px var(--usp-frame);
+}
+
 // --- Elemente, gegen die Wirtsseite durchgesetzt -------------------------------
 .man-usp__head {
   display: grid;
@@ -470,7 +491,7 @@ $icon-scales: (
 
   display: grid;
   grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-  border: 1px solid man("border");
+  border: 1px solid var(--usp-frame, #{man("border")});
 
   .man-usp__head {
     align-content: space-between;
@@ -489,7 +510,7 @@ $icon-scales: (
   --usp-heading-color: var(--usp-on-accent);
   --usp-item-padding: #{man("space-5")};
 
-  border: 1px solid man("border");
+  border: 1px solid var(--usp-frame, #{man("border")});
 
   .man-usp__head {
     padding: man("space-3") man("space-5");
@@ -533,6 +554,39 @@ $icon-scales: (
 .man-usp--sidepanel[data-accent],
 .man-usp--band[data-accent] {
   --usp-eyebrow-color: var(--usp-on-accent);
+}
+
+// Farbspalte und Farbband tragen ihren Rahmen selbst: kein zweiter innen,
+// und „aus“ nimmt ihn ganz.
+.man-usp--sidepanel[data-border],
+.man-usp--band[data-border] {
+  box-shadow: none;
+}
+
+.man-usp--sidepanel[data-border="none"],
+.man-usp--band[data-border="none"] {
+  border: 0;
+}
+
+// Die Kopfzeile steht auf der Akzentfläche, nicht auf dem Hintergrund.
+.man-usp--sidepanel[data-background-dark],
+.man-usp--band[data-background-dark] {
+  --usp-heading-color: var(--usp-on-accent);
+}
+
+// Sichtbare Fläche oder sichtbarer Rahmen: Gestaltungen ohne eigenen
+// Innenabstand rücken ihren Inhalt davon ab.
+.man-usp--split[data-surface],
+.man-usp--tiles[data-surface],
+.man-usp--checkline[data-surface],
+.man-usp--linebar[data-surface],
+.man-usp--headbar[data-surface] {
+  padding: man("space-6");
+}
+
+// „Häkchen auf Fläche“ ohne Fläche und Rahmen: bündig wie der Text der Seite.
+.man-usp--checklist[data-background="transparent"]:not([data-surface]) {
+  padding: 0;
 }
 
 // --- Telefon --------------------------------------------------------------------

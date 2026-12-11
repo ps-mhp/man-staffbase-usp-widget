@@ -28,6 +28,7 @@ import { decodePayload, encodePayload, isPayload } from "@shared/payload";
 import { normalizeIconId } from "@shared/icons/icon-id";
 
 import { DEFAULT_ACCENT, UspAccent, normalizeAccent } from "./usp-accent";
+import { normalizeSurfaceColor } from "./usp-surface";
 
 /**
  * Die Gestaltungen. Die Namen beschreiben die Form, nicht den Buchstaben aus
@@ -84,7 +85,15 @@ export interface UspItem {
 
 export interface UspConfig {
   layout: UspLayout;
+  /** Icon-Flächen, Linien und Zeichen der Box. */
   accent: UspAccent;
+  /** Hintergrund der Box: Hex oder `transparent`; ohne Wert entscheidet die Gestaltung. */
+  background?: string;
+  /**
+   * Rahmen der Box: Farbe als Hex oder `transparent`, `false` für keinen;
+   * ohne Wert entscheidet die Gestaltung.
+   */
+  border?: string | false;
   /** Vorgabe `true`. */
   showIcons: boolean;
   /** Vorgabe `normal`. */
@@ -163,6 +172,10 @@ export function parseConfigJson(json: string, options: ParseOptions = {}): UspCo
   const config = emptyConfig();
   if (USP_LAYOUTS.includes(parsed.layout as UspLayout)) config.layout = parsed.layout as UspLayout;
   config.accent = normalizeAccent(parsed.accent) ?? DEFAULT_ACCENT;
+  const background = normalizeSurfaceColor(parsed.background);
+  if (background !== null) config.background = background;
+  const border = parsed.border === false ? false : normalizeSurfaceColor(parsed.border);
+  if (border !== null) config.border = border;
   if (parsed.showIcons === false) config.showIcons = false;
   if (USP_ICON_SIZES.includes(parsed.iconSize as UspIconSize)) config.iconSize = parsed.iconSize as UspIconSize;
   if (parsed.builder === true) config.builder = true;
@@ -204,6 +217,8 @@ export function parseConfig(raw: unknown, options: ParseOptions = {}): UspConfig
 /** Das JSON, Vorgaben weggelassen. */
 export function serializeConfigJson(config: UspConfig): string {
   const out: Record<string, unknown> = { layout: config.layout, accent: config.accent };
+  if (config.background !== undefined) out.background = config.background;
+  if (config.border !== undefined) out.border = config.border;
   if (!config.showIcons) out.showIcons = false;
   if (config.iconSize !== DEFAULT_ICON_SIZE) out.iconSize = config.iconSize;
   if (config.builder) out.builder = true;
