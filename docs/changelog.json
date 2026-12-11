@@ -1,6 +1,16 @@
 {
   "versions": [
     {
+      "version": "0.1.0-rc.18",
+      "date": "2026-12-11",
+      "entries": [
+        {
+          "type": "feat",
+          "text": "Akzentfarbe „Transparent“; Liste zeigt Erläuterung ohne Markup"
+        }
+      ]
+    },
+    {
       "version": "0.1.0-rc.17",
       "date": "2026-12-09",
       "entries": [
@@ -103,16 +113,6 @@
         {
           "type": "feat",
           "text": "Prüfung und Statustext für den Rahmen"
-        }
-      ]
-    },
-    {
-      "version": "0.1.0-rc.3",
-      "date": "2026-11-11",
-      "entries": [
-        {
-          "type": "feat",
-          "text": "Builder-Modus für Leser:innen"
         }
       ]
     }
