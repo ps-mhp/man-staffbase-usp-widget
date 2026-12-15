@@ -83,6 +83,9 @@ export interface UspItem {
   icon?: string;
 }
 
+/** Die Gestaltungen, die von den Zeichen in Akzentquadraten (Icon-Kasten) leben. */
+export const isChecklist = (layout: UspLayout): boolean => layout === "checklist" || layout === "checkline";
+
 export interface UspConfig {
   layout: UspLayout;
   /** Icon-Flächen, Linien und Zeichen der Box. */
@@ -94,6 +97,11 @@ export interface UspConfig {
    * ohne Wert entscheidet die Gestaltung.
    */
   border?: string | false;
+  /**
+   * Fläche des Icon-Kastens der Häkchenlisten: Hex oder `transparent`; ohne
+   * Wert die Akzentfarbe.
+   */
+  iconBackground?: string;
   /** Vorgabe `true`. */
   showIcons: boolean;
   /** Vorgabe `normal`. */
@@ -176,6 +184,8 @@ export function parseConfigJson(json: string, options: ParseOptions = {}): UspCo
   if (background !== null) config.background = background;
   const border = parsed.border === false ? false : normalizeSurfaceColor(parsed.border);
   if (border !== null) config.border = border;
+  const iconBackground = normalizeSurfaceColor(parsed.iconBackground);
+  if (iconBackground !== null) config.iconBackground = iconBackground;
   if (parsed.showIcons === false) config.showIcons = false;
   if (USP_ICON_SIZES.includes(parsed.iconSize as UspIconSize)) config.iconSize = parsed.iconSize as UspIconSize;
   if (parsed.builder === true) config.builder = true;
@@ -219,6 +229,7 @@ export function serializeConfigJson(config: UspConfig): string {
   const out: Record<string, unknown> = { layout: config.layout, accent: config.accent };
   if (config.background !== undefined) out.background = config.background;
   if (config.border !== undefined) out.border = config.border;
+  if (config.iconBackground !== undefined) out.iconBackground = config.iconBackground;
   if (!config.showIcons) out.showIcons = false;
   if (config.iconSize !== DEFAULT_ICON_SIZE) out.iconSize = config.iconSize;
   if (config.builder) out.builder = true;

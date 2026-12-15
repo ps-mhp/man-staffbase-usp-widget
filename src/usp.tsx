@@ -28,17 +28,14 @@ import { useHotStyle } from "@shared/hot-style";
 import { normalizeIconId } from "@shared/icons/icon-id";
 import { useIconMasks } from "@shared/icons/use-icon-stylesheet";
 import { accentStyle, accentTones, isLegacyAccent } from "./usp-accent";
-import { UspConfig, UspItem, UspLayout, hasContent } from "./usp-model";
-import { surfaceAttributes } from "./usp-surface";
+import { UspConfig, UspItem, UspLayout, hasContent, isChecklist } from "./usp-model";
+import { markAttributes, surfaceAttributes } from "./usp-surface";
 import uspCss from "./styles/usp.scss";
 
 export const USP_WIDGET_TAG = "usp-widget";
 
 /** Das Häkchen der Häkchenlisten, wenn ein Punkt kein eigenes Zeichen trägt. */
 const CHECKMARK = "man/checkmark";
-
-/** Die Gestaltungen, die von den Zeichen in Akzentquadraten leben. */
-const isChecklist = (layout: UspLayout): boolean => layout === "checklist" || layout === "checkline";
 
 /** Ausgeschrieben, damit jede Klasse im Quelltext auffindbar bleibt. */
 const LAYOUT_CLASS: Record<UspLayout, string> = {
@@ -102,6 +99,7 @@ export function UspBox({ config }: UspBoxProps): React.ReactElement | null {
   // Nur die Zeichnungen, die die Box zeigt; nachgeladen, erst wenn es Icons gibt.
   const iconCss = useIconMasks([headIcon, ...config.items.map((item) => itemIconName(item, config))]);
   const { style: surfaceStyle, ...surface } = surfaceAttributes(config.background, config.border);
+  const { style: markStyle, ...mark } = markAttributes(config.iconBackground, config.accent);
 
   return (
     <section
@@ -109,7 +107,8 @@ export function UspBox({ config }: UspBoxProps): React.ReactElement | null {
       data-accent={isLegacyAccent(config.accent) ? config.accent : "custom"}
       data-accent-dark={!isLegacyAccent(config.accent) && accentTones(config.accent).dark ? "" : undefined}
       {...surface}
-      style={{ ...accentStyle(config.accent), ...surfaceStyle }}
+      {...mark}
+      style={{ ...accentStyle(config.accent), ...surfaceStyle, ...markStyle }}
       data-icon-size={config.iconSize}
       data-testid="usp-box"
     >

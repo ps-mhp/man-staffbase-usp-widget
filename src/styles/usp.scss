@@ -387,7 +387,10 @@ $icon-scales: (
   }
 
   .man-usp__mark {
-    background: var(--usp-accent);
+    // Eigener Icon-Hintergrund der Redaktion (`usp-surface.ts`), sonst Akzent.
+    --usp-icon-color: var(--usp-mark-icon-color, var(--usp-on-accent));
+
+    background: var(--usp-mark-background, var(--usp-accent));
   }
 
   .man-usp__point {
@@ -429,7 +432,10 @@ $icon-scales: (
   }
 
   .man-usp__mark {
-    background: var(--usp-accent);
+    // Eigener Icon-Hintergrund der Redaktion (`usp-surface.ts`), sonst Akzent.
+    --usp-icon-color: var(--usp-mark-icon-color, var(--usp-on-accent));
+
+    background: var(--usp-mark-background, var(--usp-accent));
   }
 
   .man-usp__point {

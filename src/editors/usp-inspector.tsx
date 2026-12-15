@@ -28,13 +28,13 @@ import { Input } from "@man/config-ui/primitives/input";
 import { cn } from "@man/config-ui/primitives/utils";
 import { ColorTool } from "@man/config-ui/toolbar/color-tool";
 import { colorName } from "@man/config-ui/toolbar/colors";
-import { PaintBucket, Palette, Square } from "lucide-react";
+import { PaintBucket, Palette, Square, SquareDashed } from "lucide-react";
 
 import { ICON_SIZE_LABELS, LAYOUT_LABELS, accentTitle } from "../labels";
 import { IconField } from "@shared/icons/icon-field";
 import { DEFAULT_ACCENT, accentFromHex, accentHex, isLegacyAccent } from "../usp-accent";
 import { DEFAULT_FRAME_COLOR, hasFrame } from "../usp-surface";
-import { USP_ICON_SIZES, USP_LAYOUTS, UspConfig, UspIconSize, UspLayout } from "../usp-model";
+import { USP_ICON_SIZES, USP_LAYOUTS, UspConfig, UspIconSize, UspLayout, isChecklist } from "../usp-model";
 
 export interface UspInspectorProps {
   value: UspConfig;
@@ -191,7 +191,7 @@ function ColorField({ label, hint, name, testId, children }: ColorFieldProps): R
 }
 
 /** Ohne Wert statt mit `undefined`: so bleibt das Attribut schlank. */
-function withSurface(config: UspConfig, key: "background" | "border", value: string | false | undefined): UspConfig {
+function withSurface(config: UspConfig, key: "background" | "border" | "iconBackground", value: string | false | undefined): UspConfig {
   const { [key]: _dropped, ...rest } = config;
   void _dropped;
   return value === undefined ? rest : { ...rest, [key]: value };
@@ -256,6 +256,25 @@ function ColorsSection({ value, onChange }: UspInspectorProps): ReactElement {
           recent={isLegacyAccent(value.accent) ? [] : [value.accent]}
         />
       </ColorField>
+      {isChecklist(value.layout) && (
+        <ColorField
+          label="Icon-Hintergrund"
+          testId="usp-icon-background"
+          name={value.iconBackground === undefined ? "Akzentfarbe" : colorName(value.iconBackground)}
+          hint="Kasten hinter den Icons der Liste. „Standard“ nimmt die Akzentfarbe; bei „Transparent“ steht das Icon selbst in der Akzentfarbe."
+        >
+          <ColorTool
+            testId="usp-icon-background"
+            label="Icon-Hintergrund"
+            value={value.iconBackground}
+            onChange={(color) => onChange(withSurface(value, "iconBackground", color))}
+            onClear={value.iconBackground === undefined ? undefined : () => onChange(withSurface(value, "iconBackground", undefined))}
+            glyph={<SquareDashed className="size-4" aria-hidden />}
+            standardBar={accentHex(value.accent)}
+            transparent
+          />
+        </ColorField>
+      )}
     </section>
   );
 }

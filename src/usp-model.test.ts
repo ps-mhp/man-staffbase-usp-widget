@@ -146,6 +146,20 @@ describe("Hintergrund und Rahmen", () => {
   });
 });
 
+describe("Icon-Hintergrund", () => {
+  it("liest Hex und „transparent“, verwirft anderes und lässt „Standard“ weg", () => {
+    const read = (iconBackground: unknown): UspConfig =>
+      parseConfig(JSON.stringify({ heading: "H", items: [{ title: "A" }], iconBackground }));
+    expect(read("#EAEDF3").iconBackground).toBe("#eaedf3");
+    expect(read("transparent").iconBackground).toBe("transparent");
+    expect(read("red")).not.toHaveProperty("iconBackground");
+
+    const config: UspConfig = { ...emptyConfig(), items: [{ id: "a", title: "A" }], iconBackground: "transparent" };
+    expect(parseConfig(encodeConfigAttribute(config)).iconBackground).toBe("transparent");
+    expect(JSON.parse(serializeConfigJson({ ...config, iconBackground: undefined }))).not.toHaveProperty("iconBackground");
+  });
+});
+
 describe("Icon-Größe", () => {
   it("liest bekannte Größen und fällt sonst auf normal zurück", () => {
     expect(parseConfig(JSON.stringify({ iconSize: "small", items: [] })).iconSize).toBe("small");

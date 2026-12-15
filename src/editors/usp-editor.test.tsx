@@ -127,6 +127,27 @@ describe("UspEditor", () => {
     expect(h.latest()).not.toHaveProperty("background");
   });
 
+  it("bietet bei den Häkchenlisten einen Icon-Hintergrund mit „Transparent“", async () => {
+    const h = setup({ ...withItems(), layout: "checklist" });
+    await openTab("Gestaltung");
+
+    expect(screen.getByTestId("usp-icon-background-name")).toHaveTextContent("Akzentfarbe");
+    await userEvent.click(screen.getByTestId("usp-icon-background-options"));
+    await userEvent.click(screen.getByTestId("usp-icon-background-transparent"));
+    expect(h.latest().iconBackground).toBe("transparent");
+    expect(screen.getByTestId("usp-icon-background-name")).toHaveTextContent("Transparent");
+
+    await userEvent.click(screen.getByTestId("usp-icon-background-options"));
+    await userEvent.click(screen.getByTestId("usp-icon-background-reset"));
+    expect(h.latest()).not.toHaveProperty("iconBackground");
+  });
+
+  it("zeigt den Icon-Hintergrund nur bei Gestaltungen mit Icon-Kasten", async () => {
+    setup({ ...withItems(), layout: "tiles" });
+    await openTab("Gestaltung");
+    expect(screen.queryByTestId("usp-icon-background-options")).not.toBeInTheDocument();
+  });
+
   it("schaltet den Rahmen ein, färbt ihn und schaltet ihn wieder ab", async () => {
     const h = setup(withItems());
     await openTab("Gestaltung");

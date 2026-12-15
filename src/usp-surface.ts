@@ -26,7 +26,7 @@
 import type { CSSProperties } from "react";
 import { TRANSPARENT, normalizeHexColor } from "@man/config-ui/toolbar/colors";
 
-import { readableOn } from "./usp-accent";
+import { UspAccent, readableOn } from "./usp-accent";
 import type { UspLayout } from "./usp-model";
 
 /** Die Haarlinie des CI (`border` in `_man-tokens.scss`): die Farbe eines frisch eingeschalteten Rahmens. */
@@ -80,4 +80,29 @@ export function surfaceAttributes(background: string | undefined, border: string
   if (visible(background) || visible(border)) out["data-surface"] = "";
   if (Object.keys(style).length > 0) out.style = style as CSSProperties;
   return out;
+}
+
+export interface MarkAttributes {
+  "data-icon-background"?: string;
+  style?: CSSProperties;
+}
+
+/**
+ * Icon-Kasten der Häkchenlisten: ohne Wert die Akzentfarbe (Stylesheet).
+ * Durchscheinend steht das Icon in der Akzentfarbe – ist auch die
+ * durchscheinend, wie die Überschrift; auf eigener Farbe hell oder dunkel
+ * nach Kontrast.
+ */
+export function markAttributes(iconBackground: string | undefined, accent: UspAccent): MarkAttributes {
+  if (iconBackground === undefined) return {};
+  const transparent = iconBackground === TRANSPARENT;
+  const iconColor = transparent
+    ? accent === TRANSPARENT
+      ? "var(--usp-title-color)"
+      : "var(--usp-accent)"
+    : readableOn(iconBackground);
+  return {
+    "data-icon-background": transparent ? TRANSPARENT : "color",
+    style: { "--usp-mark-background": iconBackground, "--usp-mark-icon-color": iconColor } as CSSProperties,
+  };
 }

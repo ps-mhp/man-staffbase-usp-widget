@@ -91,6 +91,37 @@ describe("UspBox", () => {
     expect(box).not.toHaveAttribute("data-background-dark");
   });
 
+  it("lässt den Icon-Kasten durchscheinen und färbt das Icon im Akzent", () => {
+    render(<UspBox config={config({ layout: "checklist", iconBackground: "transparent" })} />);
+    const box = screen.getByTestId("usp-box");
+
+    expect(box).toHaveAttribute("data-icon-background", "transparent");
+    expect(box.style.getPropertyValue("--usp-mark-background")).toBe("transparent");
+    expect(box.style.getPropertyValue("--usp-mark-icon-color")).toBe("var(--usp-accent)");
+  });
+
+  it("färbt das Icon bei transparentem Kasten und transparentem Akzent wie die Überschrift", () => {
+    render(<UspBox config={config({ layout: "checkline", accent: "transparent", iconBackground: "transparent" })} />);
+    expect(screen.getByTestId("usp-box").style.getPropertyValue("--usp-mark-icon-color")).toBe("var(--usp-title-color)");
+  });
+
+  it("setzt einen eigenen Icon-Hintergrund mit lesbarer Icon-Farbe", () => {
+    render(<UspBox config={config({ layout: "checklist", iconBackground: "#303c49" })} />);
+    const box = screen.getByTestId("usp-box");
+
+    expect(box).toHaveAttribute("data-icon-background", "color");
+    expect(box.style.getPropertyValue("--usp-mark-background")).toBe("#303c49");
+    expect(box.style.getPropertyValue("--usp-mark-icon-color")).toBe("#ffffff");
+  });
+
+  it("lässt den Icon-Kasten ohne Wahl in der Akzentfarbe", () => {
+    render(<UspBox config={config({ layout: "checklist" })} />);
+    const box = screen.getByTestId("usp-box");
+
+    expect(box).not.toHaveAttribute("data-icon-background");
+    expect(box.style.getPropertyValue("--usp-mark-background")).toBe("");
+  });
+
   it("macht Schrift auf hellen Akzentflächen dunkel", () => {
     render(<UspBox config={config({ accent: "#ffedb0" })} />);
     expect(screen.getByTestId("usp-box").style.getPropertyValue("--usp-on-accent")).not.toBe("#ffffff");
