@@ -11,7 +11,7 @@ Risposta: Le immagini delle icone vengono caricate dal riquadro poco dopo il tes
 Aggiorna la pagina. Se l’icona continua a mancare, segnalalo indicando la pagina e
 il nome dell’icona.
 
-**Domanda:** Ho scelto un tema nel Builder, ma dopo l’aggiornamento
+**Domanda:** Ho scelto un layout nel Builder, ma dopo l’aggiornamento
 è sparito.
 
 Risposta: Il Builder è un’anteprima per i lettori e non salva nulla.

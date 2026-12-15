@@ -20,5 +20,5 @@ het ontwerp en de kleur.
 
 **Vraag:** Worden de teksten ook vertaald?
 
-Antwoord: Ja. Kop, regel erboven, trefwoorden en toelichtingen worden
+Antwoord: Ja. De kop, de regel erboven, de trefwoorden en de toelichtingen worden
 meegenomen in de inhoudsvertaling; opmaak, kleur en symbolen blijven hetzelfde.

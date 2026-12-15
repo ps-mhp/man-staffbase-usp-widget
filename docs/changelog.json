@@ -1,6 +1,16 @@
 {
   "versions": [
     {
+      "version": "0.1.0-rc.21",
+      "date": "2026-12-15",
+      "entries": [
+        {
+          "type": "feat",
+          "text": "Icon-Hintergrund getrennt wählbar, auch Transparent"
+        }
+      ]
+    },
+    {
       "version": "0.1.0-rc.19",
       "date": "2026-12-11",
       "entries": [
@@ -99,16 +109,6 @@
         {
           "type": "feat",
           "text": "Erlaeuterung mit Absaetzen, Zeilenumbruechen und Aufzaehlungen"
-        }
-      ]
-    },
-    {
-      "version": "0.1.0-rc.6",
-      "date": "2026-11-23",
-      "entries": [
-        {
-          "type": "feat",
-          "text": "Gestaltung \"Haekchen mit Kopflinie\""
         }
       ]
     }

@@ -4,8 +4,8 @@
    impostazioni. L'editor occupa l'intero schermo.
 2. A sinistra ci sono i **punti**. Clicca su **Nuovo punto** e inserisci
    al centro **Parola chiave** e, facoltativamente, **Spiegazione**. Ripeti
-   l’operazione per ogni vantaggio (fino a otto; tre o quattro sono quelli che
-   funzionano meglio).
+   l’operazione per ogni vantaggio (fino a otto; tre o quattro sono la
+   quantità ottimale).
 3. Facoltativo: sotto **Icona**, clicca su **Scegli icona …**. A destra si apre
    la libreria delle icone; la ricerca trova nomi in tedesco e in inglese,
    ad esempio «Lkw» o «Kalender», mentre il filtro distingue tra Craft, MAN e forme. Un

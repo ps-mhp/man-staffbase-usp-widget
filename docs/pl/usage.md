@@ -1,7 +1,7 @@
 # Krok po kroku
 
 1. Umieść **pole USP** na stronie i otwórz jego
-   ustawienia. Edytor zajmuje cały ekran.
+   ustawienia. Edytor wypełnia cały ekran.
 2. Po lewej stronie znajdują się **punkty**. Kliknij **Nowy punkt** i wpisz
    w środku **słowo kluczowe** oraz opcjonalnie **objaśnienie**. Powtórz
    tę czynność dla każdej zalety (maksymalnie osiem; najlepiej brzmią trzy do czterech
@@ -20,4 +20,4 @@
 7. W sekcji **Komputer stacjonarny**, **Tablet** i **Mobil** u góry sprawdź, jak blok wygląda na
    stronie.
 8. Kliknij **Zastosuj** i zapisz stronę. **Anuluj**
-   powoduje odrzucenie zmian; **Cofnij** cofa ostatni krok.
+   odrzuca zmiany; **Cofnij** cofa ostatni krok.

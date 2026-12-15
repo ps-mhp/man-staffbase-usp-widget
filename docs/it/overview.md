@@ -18,7 +18,7 @@ Senza punti, il riquadro non viene visualizzato.
 In **modalità Builder**, sopra il riquadro è presente una barra con layout, colore e
 simboli. I lettori possono così cambiare le impostazioni autonomamente e vedere immediatamente il risultato —
 pensato per le pagine in cui il riquadro viene presentato o personalizzato.
-Non viene salvato nulla.
+In questo caso non viene salvato nulla.
 
 ## Cosa vedete nell’editor CMS
 
